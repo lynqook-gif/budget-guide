@@ -293,6 +293,133 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
   .toast{font-size:15px!important}
 }
 </style>
+<style id="jbtool-css">
+/* 전북 예산도구 (2026-12-01) — 배치만, 색은 기존 변수·기존 카드 색 그대로 */
+.pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.pick{grid-template-columns:1fr}}
+.pickcard.jb .tag{background:var(--green-soft);color:var(--green)}
+.pickcard.jb:hover{border-color:var(--green)!important}
+.pickcard.jb .go{color:var(--green)}
+#jbtool,#toolbox{max-width:1130px;margin:0 auto}
+.tb-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tb-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;cursor:pointer;font-size:15px;color:var(--ink-2);line-height:1.65;transition:border-color .15s,transform .15s}
+.tb-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.tb-card b{font-size:19px;color:var(--navy)}
+.tb-tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.tb-go{margin-top:4px;font-weight:700;color:var(--green)}
+.jb-back{margin:0 0 10px}
+.jb-back button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:14.5px;color:var(--navy);cursor:pointer}
+@media (max-width:760px){.tb-list{grid-template-columns:1fr}}
+.jb-head{padding:6px 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.jb-head h1{display:flex;flex-direction:column;gap:6px;margin:0 0 8px;font-size:28px;line-height:1.35;color:var(--navy);letter-spacing:-.03em}
+.jb-head h1 small{align-self:flex-start;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+.jb-head p{margin:0;color:var(--ink-2);font-size:15.5px}
+.jb-howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.jb-howto>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.jb-howto>div>b{display:block;font-size:13px;letter-spacing:.08em;color:var(--blue);margin-bottom:4px}
+.jb-howto p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.7}
+.jb-howto code{font:inherit;font-size:13.5px;background:var(--blue-soft);color:var(--navy);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.jb-safe{margin:0 0 18px;font-size:14.5px;color:var(--muted)}
+.jb-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 18px}
+.jb-card h2{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 6px;font-size:20px;color:var(--navy)}
+.jb-card h3{margin:24px 0 6px;font-size:17px;color:var(--navy)}
+.jb-num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;border-radius:7px;background:var(--navy);color:#fff;font-size:13px;letter-spacing:.04em}
+.jb-who{font-size:16px;color:var(--ink-2);font-weight:600}
+.jb-hint{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.jb-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:130px;padding:20px;text-align:center;border:2px dashed var(--line);border-radius:12px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.jb-drop:hover,.jb-drop.over{border-color:var(--blue);background:var(--blue-soft)}
+.jb-drop .big{font-size:16px;font-weight:700;color:var(--navy)}
+.jb-drop .small{font-size:14px;color:var(--muted)}
+.jb-files{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.jb-file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--bg);font-size:14.5px}
+.jb-file .nm{font-weight:700;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.jb-file .meta{color:var(--muted);font-size:13.5px}
+.jb-file.bad{border-color:var(--red);background:var(--red-soft)}
+.jb-file .x{margin-left:auto;border:0;background:transparent;font-size:18px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px}
+.jb-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--blue-soft);color:var(--blue)}
+.jb-msg:empty{display:none}
+.jb-msg{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:14.5px;background:var(--blue-soft);color:var(--navy)}
+.jb-msg.err{background:var(--red-soft);color:var(--red)}
+.jb-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jb-tools input,.jb-tools select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.jb-tools input{flex:1 1 260px;min-width:0}
+.jb-note{font-size:14px;color:var(--muted)}
+.jb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jb-chips:empty{display:none}
+.jb-chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.jb-chips button:hover,.jb-chips button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--navy);font-weight:700}
+.jb-chips small{color:var(--muted);font-weight:400}
+.jb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.jb-stat{border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;background:var(--bg);min-width:0}
+.jb-stat .k{font-size:13.5px;color:var(--muted);line-height:1.45}
+.jb-stat .v{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.jb-stat .s{font-size:13px;color:var(--ink-2)}
+.jb-extra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
+.jb-extra input{width:76px;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;margin-left:4px}
+.jb-extra span{font-size:13.5px;color:var(--muted)}
+.jb-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+.jb-tbl{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+.jb-tbl th{background:var(--bg);color:var(--navy);font-weight:700;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.jb-tbl td{padding:9px 10px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.55}
+.jb-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jb-tbl tr.sect td{background:var(--bg);font-weight:700;color:var(--navy)}
+.jb-tbl tr.total td{font-weight:800;color:var(--navy);border-top:2px solid var(--line)}
+.jb-tbl td small{display:block;color:var(--muted);font-size:13px}
+.jb-tbl .min{font-weight:800;color:var(--navy)}
+.jb-kind{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.jb-kind.must{background:var(--red-soft);color:var(--red)}
+.jb-kind.rec{background:var(--blue-soft);color:var(--blue)}
+.jb-kind.ref{background:var(--line-soft);color:var(--ink-2)}
+.jb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jb-btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:11px 18px;font-size:15.5px;font-weight:700;cursor:pointer}
+.jb-btn.ghost{background:var(--card);color:var(--navy);border-color:var(--line)}
+.jb-btn:hover{filter:brightness(1.08)}
+.jb-foot{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.jb-print-head{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.jb-unit{font-size:13.5px;font-weight:400;color:var(--muted)}
+.jb-top{min-width:980px;font-size:13.5px}
+.jb-top th{text-align:center;white-space:normal;line-height:1.35;border-left:1px solid var(--line);font-size:13px;padding:7px 6px}
+.jb-top td{border-left:1px solid var(--line-soft);padding:9px 6px}
+.jb-chk{min-width:980px}
+.jb-chk th{white-space:normal;line-height:1.35;font-size:13.5px}
+.jb-chk td{border-left:1px solid var(--line-soft)}
+.jb-chk td:first-child{min-width:190px}
+.jb-chk td small{white-space:normal}
+#jbStats .jb-msg{margin-top:10px}
+.jb-chk td.jb-use{background:#fff6d4}
+.jb-chk td.jb-ctx{background:var(--green-soft)}
+@media print{body.jb-on .jb-chk td.jb-use,body.jb-on .jb-chk td.jb-ctx{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.jb-top th{word-break:keep-all;min-width:52px}
+.jb-chk th{word-break:keep-all}
+.jb-chk td{word-break:keep-all}
+.jb-chk td:first-child{width:190px}
+.jb-chk thead th:nth-child(10){min-width:92px}
+.jb-chk thead th:nth-child(12){min-width:120px}
+.jb-chk thead th:nth-child(n+2):nth-child(-n+8){white-space:normal;min-width:58px}
+@media print{body.jb-on .jb-top th{min-width:0}}
+@media (max-width:760px){
+  .jb-howto{grid-template-columns:1fr}
+  .jb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jb-card{padding:18px 16px}
+  .jb-head h1{font-size:23px}
+}
+@page jbland{size:A4 landscape;margin:10mm}
+@media print{
+  body.jb-on .jb-back,body.jb-on .top,body.jb-on #home,body.jb-on #view,body.jb-on footer.credit,body.jb-on .jb-head,body.jb-on .jb-howto,body.jb-on .jb-safe,body.jb-on .jb-up,body.jb-on .jb-actions,body.jb-on .jb-extra,body.jb-on .toast{display:none!important}
+  body.jb-on main{max-width:none;padding:0}
+  body.jb-on .jb-card{border:0;padding:0;margin:0}
+  body.jb-on .jb-tblwrap{overflow:visible;border:0}
+  body.jb-on .jb-tbl{min-width:0;font-size:9.5pt}
+  body.jb-on .jb-tbl th,body.jb-on .jb-tbl td{border:1px solid #999;padding:4px 6px}
+  body.jb-on .jb-tbl tr{break-inside:avoid}
+  body.jb-on .jb-stats{grid-template-columns:repeat(4,1fr)}
+  body.jb-on .jb-stat{padding:6px 8px} body.jb-on .jb-stat .v{font-size:13pt}
+  body.jb-on .jb-card h3{break-after:avoid;font-size:12pt}
+  body.jb-on #jbRes{page:jbland}
+  body.jb-on .jb-top,body.jb-on .jb-chk{font-size:8pt}
+  body.jb-on .jb-chk td small{font-size:7pt}
+}
+</style>
 </head>
 <body>
 
@@ -334,6 +461,17 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
         </ul>
         <span class="go">사립학교로 들어가기 →</span>
       </button>
+      <button class="pickcard jb" type="button" data-go="box">
+        <span class="tag">전북 도구</span>
+        <h2>도구함</h2>
+        <p>전북교육청 공문 엑셀로 바로 계산하는 예산 도구 모음</p>
+        <ul>
+          <li>전북 예산도구 — 2027예산안 점검</li>
+          <li>학교기본운영비·통합교부사업비 현황 엑셀 올리기</li>
+          <li>도서구입비 3.5%·학생자치경비 1% 등 편성액 계산</li>
+        </ul>
+        <span class="go">도구함 열기 →</span>
+      </button>
     </div>
     <div class="news">
       <div class="basis-card">
@@ -349,12 +487,8 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <div class="updates">
         <h3>업데이트</h3>
         <ul>
+          <li><time>2026. 12. 1.</time><span>첫 화면에 세 번째 카드 <b>도구함</b>을 새로 만들고, 그 안에 <b>전북 예산도구(예산안 점검)</b>를 넣었어요.<br>· 전북교육청 예산편성 지침 공문에 붙어 오는 엑셀(학교기본운영비 현황, 통합교부사업비(구 총액배분사업비) 학교별 현황)을 올리고 학교를 고르면 배분액과 사업별 내역이 정리돼요.<br>· 결과는 학교 예산안 점검표 모양(윗줄 현황 + 사업별 편성 점검: 도서구입비 3.5%·도서관운영비 1.5%·학생자치경비 1%·감염병예방관리 1% 내외 등)으로 근거 쪽수와 함께 나오고, 엑셀로 받거나 인쇄(PDF)할 수 있어요. 파일은 브라우저 안에서만 읽어요.</span></li>
           <li><time>2026. 12. 1.</time><span><b>2027학년도 지침</b>을 반영했어요.<br>· <b>사립(교비회계)</b>: 2027학년도 사학기관 지침 반영 — 통합교부사업비·사용자부담수입 명칭, 세입 구조, 재정정보 자동공개, 9대 역점과제·필수 편성(도서관 자료 3.5%, 학생자치 1%), 법인 전출금 확인, 확인사항 서식 [서식36]<br>· <b>공립(학교회계)</b>: 2027학년도 지침을 먼저 반영했어요. 최종 지침이 나오면 추후 다시 수정할 예정이에요.<br>· 서식 맞춤법을 고치고, 가정통신문 서식 속 누리집 링크를 정리했어요.</span></li>
-          <li><time>2026. 11. 16.</time><span>교행e 사이트 바로가기에 <b>급식췍</b>(바코드로 급식 체크)과 <b>재물콕</b>(휴대폰으로 재물조사)을 넣었어요.</span></li>
-          <li><time>2026. 11. 12.</time><span>붙임 만들기(예산조정 결과표·회의록·편성 일정표)를 고쳤어요.<br>· <b>[한글 파일로 받기]</b> 단추를 새로 넣었어요. 표가 들어간 한글 파일(hwpx)로 바로 받아져요.<br>· <b>[엑셀로 받기]</b>에 칸 테두리·머리글 색·열 너비·천 단위 쉼표가 들어가요. 회의록도 엑셀로 받을 수 있어요.<br>· <b>[한글에 붙여넣기용 복사]</b>를 했을 때 표 없이 글자만 붙던 문제를 고쳤어요. 붙일 때 창이 뜨면 '원본 형식 유지'를 고르세요.</span></li>
-          <li><time>2026. 11. 6.</time><span>첫 화면 위쪽을 새 배너 그림으로 바꿨어요. 식단표·법인회계·교복 길라잡이와 같은 모양이에요. (기능은 그대로)</span></li>
-          <li><time>2026. 10. 25.</time><span>디자인을 새로 정리했어요. 글씨를 더 크고 또렷하게, 단계와 할 일을 알아보기 쉽게 바꿨어요. (기능은 그대로)</span></li>
-          <li><time>2026. 10. 14.</time><span>본예산 길라잡이가 만들어졌습니다.</span></li>
         </ul>
       </div>
     </div>
@@ -430,6 +564,86 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       </table>
     </div>
     <div class="steps" id="steps"></div>
+  </section>
+
+  <!-- 전북 예산도구: 공문 붙임 엑셀 → 배분액·필수 편성 계산 (2026-12-01) -->
+  <!-- 도구함: 도구 목록 (도구가 늘면 .tb-card 추가) -->
+  <section id="toolbox" hidden>
+    <div class="jb-head">
+      <h1><small>전북 도구</small>도구함</h1>
+      <p>본예산 편성에 쓰는 전북 기준 도구를 모았어요. 필요한 도구를 눌러 여세요.</p>
+    </div>
+    <div class="tb-list">
+      <button class="tb-card" type="button" data-go="jb">
+        <span class="tb-tag">예산</span>
+        <b>전북 예산도구 · 예산안 점검</b>
+        <span>전북교육청 공문의 학교기본운영비·통합교부사업비(구 총액배분사업비) 현황 엑셀을 올리면 배분액과 도서구입비·학생자치경비 등 지침 편성액을 계산해요.</span>
+        <span class="tb-go">열기 →</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="jbtool" hidden>
+    <p class="jb-back"><button type="button" data-go="box">← 도구함</button></p>
+    <div class="jb-head">
+      <h1><small>전북 예산도구</small>배분액·필수 편성 계산</h1>
+      <p>전북교육청 예산편성 지침 공문에 붙어 오는 엑셀을 올리면 우리 학교 배분액과 지침의 최소 편성액을 바로 계산해요.</p>
+    </div>
+    <div class="jb-howto">
+      <div><b>ONE</b><p>업무관리시스템에서 전북교육청 예산과 <b>「○○학년도 예산편성 및 운영지침」</b> 공문의 붙임 엑셀을 받아요.<br><code>학교기본운영비 현황</code> · <code>통합교부사업비(구 총액배분사업비) 학교별 현황</code></p></div>
+      <div><b>TWO</b><p>받은 파일을 아래에 끌어다 놓고, 학교명을 적어 우리 학교를 골라요. 하나만 올려도 되고, 여러 개를 한 번에 올려도 돼요.</p></div>
+      <div><b>THREE</b><p>배분액과 필수 편성 최소 금액을 확인하고 <b>⬇ 계산 결과 받기</b>(엑셀)나 <b>인쇄 / PDF 저장</b>을 눌러요.</p></div>
+    </div>
+    <p class="jb-safe">🔒 올린 파일은 이 브라우저 안에서만 읽어요. 서버로 보내지 않고, 학교별 금액은 사이트에 저장하지 않아요.</p>
+
+    <div class="jb-card jb-up">
+      <h2><span class="jb-num">01</span>현황 파일 올리기</h2>
+      <p class="jb-hint">시트·열 이름은 해마다 조금 달라도 내용을 보고 어떤 표인지 알아봐요. (.xlsx, .xls)</p>
+      <label class="jb-drop" id="jbDrop">
+        <input type="file" id="jbFile" accept=".xlsx,.xls" multiple hidden>
+        <span class="big">현황 엑셀 파일을 여기에 끌어다 놓거나 눌러서 고르세요</span>
+        <span class="small">학교기본운영비 현황 · 통합교부사업비(구 총액배분사업비) 학교별 현황 — 여러 개 한 번에</span>
+      </label>
+      <div class="jb-files" id="jbFiles"></div>
+      <div class="jb-msg" id="jbMsg"></div>
+    </div>
+
+    <div class="jb-card jb-up" id="jbPick" hidden>
+      <h2><span class="jb-num">02</span>학교 고르기</h2>
+      <p class="jb-hint">학교명 일부만 적어도 찾아요. (예: 정주고, 정주고등학교)</p>
+      <div class="jb-tools">
+        <input type="search" id="jbSchool" placeholder="학교명을 적으세요" autocomplete="off">
+        <select id="jbYear" aria-label="학년도" hidden></select>
+        <span class="jb-note" id="jbCnt"></span>
+      </div>
+      <div class="jb-chips" id="jbChips"></div>
+    </div>
+
+    <div class="jb-card jb-res" id="jbRes" hidden>
+      <h2><span class="jb-num">03</span><span id="jbTitle">예산안 점검</span> <span class="jb-who" id="jbWho"></span></h2>
+      <h3>학교기본운영비 현황 <small class="jb-unit">(단위: 천원)</small></h3>
+      <div class="jb-tblwrap"><table class="jb-tbl jb-top" id="jbTop"></table></div>
+      <div id="jbStats"></div>
+
+      <h3>사업별 편성 점검 <small class="jb-unit">(기준금액: 천원 · 예산 편성액: 원)</small></h3>
+      <p class="jb-hint">예산 편성액 = 기준금액 × 권장비율을 원 단위로 올림한 최소 금액이에요. <b>노란 칸</b>이 기준금액에 들어간 금액이에요. 실제 편성은 이 금액 이상(감염병예방관리는 1% 내외)으로 잡으세요.</p>
+      <div class="jb-extra">
+        <label>특수학급 수 <input type="number" id="jbSpC" min="0" step="1" value="0"></label>
+        <label>특수학급 학생 수 <input type="number" id="jbSpS" min="0" step="1" value="0"></label>
+        <span>특수학급이 있으면 적어 주세요 (현황 엑셀에 없는 값)</span>
+      </div>
+      <div class="jb-tblwrap"><table class="jb-tbl jb-chk" id="jbRules"></table></div>
+
+      <h3>통합교부사업비(구 총액배분사업비) 사업별 내역</h3>
+      <div class="jb-tblwrap"><table class="jb-tbl" id="jbProj"></table></div>
+
+      <div class="jb-actions">
+        <button type="button" class="jb-btn" id="jbXl">⬇ 계산 결과 받기</button>
+        <button type="button" class="jb-btn ghost" id="jbPrint">인쇄 / PDF 저장</button>
+        <button type="button" class="jb-btn ghost" id="jbClear">🗑 초기화</button>
+      </div>
+      <p class="jb-foot">근거 쪽수: 공립 = 「2027학년도 학교회계 예산편성 및 운영지침」, 사립 = 「2027학년도 사학기관 예산편성 및 운영지침(교비회계)」, 공립 권장사업 = 「통합교부사업비 등 세부사항」. 지침이 바뀌면 쪽수·비율을 다시 확인하세요.</p>
+    </div>
   </section>
 </main>
 
@@ -712,6 +926,33 @@ function render(){
 }
 
 function show(ver){
+  /* 전북 예산도구(세 번째 카드)는 별도 화면 — 2026-12-01 */
+  var jb = ver === "jb", box = ver === "box", jbBox = document.getElementById("jbtool"), tbBox = document.getElementById("toolbox");
+  if (jbBox) jbBox.hidden = !jb;
+  if (tbBox) tbBox.hidden = !box;
+  document.body.classList.toggle("jb-on", jb);
+  if (box){
+    state.ver = null;
+    document.getElementById("home").hidden = true;
+    document.getElementById("view").hidden = true;
+    document.getElementById("switchBtn").hidden = false;
+    document.getElementById("verName").textContent = "도구함";
+    document.title = "도구함 · 교행e의 본예산 길라잡이";
+    try{ history.replaceState(null, "", "#box"); }catch(e){}
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (jb){
+    state.ver = null;
+    document.getElementById("home").hidden = true;
+    document.getElementById("view").hidden = true;
+    document.getElementById("switchBtn").hidden = false;
+    document.getElementById("verName").textContent = "전북 예산도구";
+    document.title = "전북 예산도구 · 교행e의 본예산 길라잡이";
+    try{ history.replaceState(null, "", "#jb"); }catch(e){}
+    window.scrollTo(0, 0);
+    return;
+  }
   state.ver = ver;
   document.getElementById("home").hidden = !!ver;
   document.getElementById("view").hidden = !ver;
@@ -1583,6 +1824,558 @@ function mkSaveHwpx(JSZip){
     return z.generateAsync({ type: "blob", mimeType: "application/hwp+zip", compression: "DEFLATE" });
   }).then(function(blob){ saveBlob(blob, mkFileName(".hwpx")); });
 }
+})();
+</script>
+<script>
+/* ===== 전북 예산도구 (2026-12-01) =====
+   전북교육청 예산과 공문 붙임 엑셀(학교기본운영비 현황 / 통합교부사업비(구 총액배분사업비) 학교별 현황)을
+   브라우저 안에서만 읽어 학교별 배분액과 지침 필수·권장 편성 최소액을 계산한다. 서버 전송·저장 없음.
+   표 종류는 파일 이름이 아니라 내용(머리글)으로 알아본다. 열 이름이 해마다 조금 달라도 별칭 후보로 찾는다. */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+if (!$("jbtool")) return;
+
+/* ---------- SheetJS: 사이트 안 lib/ 먼저, 안 되면 cdnjs ---------- */
+function needX(){
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  function add(src){
+    return new Promise(function(ok, no){
+      var s = document.createElement("script"); s.src = src;
+      s.onload = function(){ window.XLSX ? ok(window.XLSX) : no(new Error("xlsx")); };
+      s.onerror = function(){ s.remove(); no(new Error("load")); };
+      document.head.appendChild(s);
+    });
+  }
+  return add("lib/xlsx.full.min.js").catch(function(){ return add("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"); });
+}
+
+/* ---------- 도움 함수 ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nz(s){ return String(s == null ? "" : s).replace(/\s+/g, ""); }
+function num(v){
+  if (typeof v === "number") return isFinite(v) ? v : NaN;
+  var s = String(v == null ? "" : v).replace(/[,\s원]/g, "");
+  if (!s || s === "-") return NaN;
+  var n = Number(s); return isFinite(n) ? n : NaN;
+}
+function won(n){ return (n == null || !isFinite(n)) ? "—" : Math.round(n).toLocaleString("ko-KR"); }
+function k1(n){ // 천원 표시 (소수 1자리까지)
+  if (n == null || !isFinite(n)) return "—";
+  return (Math.round(n * 10) / 10).toLocaleString("ko-KR", {maximumFractionDigits: 1});
+}
+/* 학교명 맞추기: 띄어쓰기·'고등학교'↔'고' 차이 무시 */
+function normName(s){
+  return nz(s).replace(/\(.*?\)/g, "").replace(/고등학교$/, "고").replace(/중학교$/, "중").replace(/초등학교$/, "초").replace(/여자/g, "여");
+}
+function firstMatch(cols, pats, skip){
+  for (var p = 0; p < pats.length; p++)
+    for (var i = 0; i < cols.length; i++)
+      if (pats[p].test(cols[i].n) && !(skip && skip.test(cols[i].n))) return cols[i];
+  return null;
+}
+
+/* 학교기본운영비 현황 열 별칭 (정규식 = 띄어쓰기 지운 머리글) */
+var BASE_COLS = {
+  cls:   [/학교규모.*학급수/, /^학급수$/, /학급수$/],
+  stu:   [/학교규모.*학생수/, /^학생수$/, /(?:^|[^급당])학생수$/],
+  per:   [/학교규모.*급당학생수/],
+  kyo:   [/교당경비/, /교당/],
+  geup:  [/급당경비/, /급당(?!학생)/],
+  hak:   [/학생당경비/, /학생당/],
+  adj:   [/보정지수/],
+  act:   [/학급교육활동비/],
+  bld:   [/건물유지비/],
+  sub:   [/기본운영비(?:소계|계|합계)$/, /운영비소계/, /^소계$/],
+  tong:  [/통합교부/, /총액배분/],
+  calc:  [/운영비산출/, /산출액?①/, /①/],
+  ins:   [/공제회비/, /공제료/, /②/],
+  trans: [/전출액/, /전출금/, /③/],
+  p1:    [/\d{1,2}\.?3-12월$/, /3[~\-]12월$/, /3월[~\-]12월$/],
+  p2:    [/\d{1,2}\.?1-2월$/, /1[~\-]2월$/, /1월[~\-]2월$/]
+};
+var REF_PAT = /(학급수|학생수|면적|지수)$/;
+var NAME_PAT = /^(학교명|학교이름|학교|기관명|학교\(기관\)명|기관)$/;
+var TOTAL_PAT = /^(합계|계|총계|합)$/;
+
+/* ---------- 시트 한 장 읽기 ---------- */
+function parseSheet(X, ws, sheet, file){
+  var rows = X.utils.sheet_to_json(ws, {header:1, raw:true, defval:""});
+  var hRow = -1, hCol = -1;
+  for (var r = 0; r < Math.min(rows.length, 25) && hRow < 0; r++)
+    for (var c = 0; c < (rows[r] || []).length; c++)
+      if (NAME_PAT.test(nz(rows[r][c]))){ hRow = r; hCol = c; break; }
+  if (hRow < 0) return null;
+
+  // 자료 시작 줄 = 학교명이 있고 숫자가 들어 있는 첫 줄
+  var dStart = -1;
+  for (var r2 = hRow + 1; r2 < rows.length && dStart < 0; r2++){
+    var row = rows[r2] || [];
+    if (!nz(row[hCol])) continue;
+    for (var c2 = hCol + 1; c2 < row.length; c2++) if (isFinite(num(row[c2]))){ dStart = r2; break; }
+  }
+  if (dStart < 0) return null;
+
+  // 병합 머리글을 범위 전체에 퍼뜨리되, 6칸 넘게 걸친 큰 제목(예: '2027년 본예산')은 뺀다
+  var grid = {}, banner = {};
+  (ws["!merges"] || []).forEach(function(m){
+    if (m.s.r < hRow || m.s.r >= dStart) return;
+    var val = (rows[m.s.r] || [])[m.s.c];
+    if (val === "" || val == null) return;
+    if (m.e.c - m.s.c >= 6){ banner[m.s.r + "," + m.s.c] = 1; return; }
+    for (var rr = m.s.r; rr <= m.e.r; rr++) for (var cc = m.s.c; cc <= m.e.c; cc++) grid[rr + "," + cc] = val;
+  });
+  var width = 0;
+  for (var r3 = hRow; r3 < Math.min(rows.length, dStart + 3); r3++) width = Math.max(width, (rows[r3] || []).length);
+  var cols = [];
+  for (var c3 = hCol + 1; c3 < width; c3++){
+    var parts = [];
+    for (var r4 = hRow; r4 < dStart; r4++){
+      var raw = grid[r4 + "," + c3];
+      if (raw === undefined){ if (banner[r4 + "," + c3]) continue; raw = (rows[r4] || [])[c3]; }
+      var s = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+      if (s && parts.indexOf(s) < 0) parts.push(s);
+    }
+    var label = parts.join(" ");
+    if (label) cols.push({c: c3, label: label, n: nz(label), parts: parts});
+  }
+
+  // 제목 글(연도·단위 찾기)
+  var head = [];
+  for (var r5 = 0; r5 < hRow; r5++) head.push((rows[r5] || []).join(" "));
+  head = head.join(" ");
+  var unit = /단위\s*[:：]?\s*원\s*\)/.test(head) && !/천\s*원/.test(head) ? 1 : 1000; // 공문 엑셀은 천원
+  var ym = head.match(/(20\d{2})/) || cols.map(function(x){ return x.label; }).join(" ").match(/(20\d{2})학년도/) || String(file).match(/(20\d{2})/);
+  var year = ym ? +ym[1] : 0;
+  var where = sheet + " " + head;
+  var level = /특수/.test(where) ? "특수" : /초/.test(sheet) || /초등/.test(head) ? "초" : /중/.test(sheet) ? "중" : /고/.test(sheet) ? "고" : /유치|유$/.test(sheet) ? "유" : "";
+  var pri = /사립/.test(where);
+
+  // 표 종류: 내용으로 판단
+  var isBase = cols.some(function(x){ return /운영비소계|운영비산출|전출액/.test(x.n); }) ||
+               (cols.some(function(x){ return /교당/.test(x.n); }) && cols.some(function(x){ return /급당/.test(x.n); }));
+  var totalCol = null;
+  cols.forEach(function(x){ if (TOTAL_PAT.test(x.n)) totalCol = x; });
+  var kind = isBase ? "base" : "proj";
+
+  var map = {};
+  if (isBase) Object.keys(BASE_COLS).forEach(function(k){
+    var skip = k === "geup" ? /학생수/ : k === "stu" ? /급당/ : null;
+    map[k] = firstMatch(cols, BASE_COLS[k], skip);
+  });
+
+  var schools = [];
+  for (var r6 = dStart; r6 < rows.length; r6++){
+    var rw = rows[r6] || [];
+    var name = String(rw[hCol] == null ? "" : rw[hCol]).replace(/\s+/g, " ").trim();
+    if (!name || TOTAL_PAT.test(nz(name)) || /^\d+\s*교$/.test(name)) continue;
+    if (TOTAL_PAT.test(nz(rw[0])) || /^(합\s*계|계|소\s*계)$/.test(String(rw[0]).trim())) continue;
+    var items = [], any = false;
+    cols.forEach(function(x){
+      var v = num(rw[x.c]);
+      if (isFinite(v)){ any = true; items.push({label: x.label, n: x.n, c: x.c, v: v}); }
+    });
+    if (!any) continue;
+    var sc = {name: name, key: normName(name), region: hCol > 0 ? String(rw[hCol - 1] || "").trim() : "", items: items};
+    if (isBase){
+      var f = {};
+      Object.keys(map).forEach(function(k){ var col = map[k]; f[k] = col ? num(rw[col.c]) : NaN; });
+      if (!isFinite(f.sub) && isFinite(f.calc) && isFinite(f.tong)) f.sub = f.calc - f.tong;
+      if (!isFinite(f.calc) && isFinite(f.sub) && isFinite(f.tong)) f.calc = f.sub + f.tong;
+      if (!isFinite(f.trans) && isFinite(f.calc) && isFinite(f.ins)) f.trans = f.calc - f.ins;
+      sc.f = f;
+      var gb = cols.filter(function(x){ return /^구분$/.test(x.n); })[0];
+      if (gb) sc.gubun = String(rw[gb.c] || "").trim();
+    } else {
+      var proj = [], tot = NaN;
+      items.forEach(function(it){
+        if (totalCol && it.c === totalCol.c){ tot = it.v; return; }
+        if (totalCol && it.c > totalCol.c) return;
+        if (/^(비고|순|지역|구분|학교명)$/.test(it.n) || it.v === 0) return;
+        proj.push(it);
+      });
+      var sum = proj.reduce(function(a, b){ return a + b.v; }, 0);
+      sc.proj = proj; sc.total = isFinite(tot) ? tot : sum; sc.sum = sum;
+    }
+    schools.push(sc);
+  }
+  if (!schools.length) return null;
+  return {kind: kind, sheet: sheet, file: file, year: year, unit: unit, level: level, pri: pri, map: map, cols: cols, schools: schools,
+          tongName: map.tong ? map.tong.label : ""};
+}
+
+/* ---------- 상태 ---------- */
+var files = [];      // {name, size, error, tables}
+var picked = null;   // 고른 학교 key
+var lastRes = null;  // 화면에 그린 계산 결과 (엑셀 받기용)
+
+function allTables(){ var t = []; files.forEach(function(f){ (f.tables || []).forEach(function(x){ t.push(x); }); }); return t; }
+function years(){
+  var y = {}; allTables().forEach(function(t){ if (t.year) y[t.year] = 1; });
+  return Object.keys(y).map(Number).sort(function(a, b){ return b - a; });
+}
+function curYear(){ var s = $("jbYear"); var ys = years(); return s.value && ys.indexOf(+s.value) >= 0 ? +s.value : (ys[0] || 0); }
+/* 한 해의 학교 목록 (base/proj 합침) */
+function schoolsOf(year){
+  var m = {};
+  allTables().forEach(function(t){
+    if (year && t.year && t.year !== year) return;
+    t.schools.forEach(function(s){
+      var o = m[s.key] || (m[s.key] = {key: s.key, name: s.name, region: s.region, level: t.level, pri: t.pri, year: t.year, base: null, proj: null});
+      if (t.kind === "base" && !o.base){ o.base = {t: t, s: s}; o.name = s.name; o.level = t.level || o.level; o.pri = t.pri || o.pri; }
+      if (t.kind === "proj" && !o.proj){ o.proj = {t: t, s: s}; o.level = o.level || t.level; o.pri = o.pri || t.pri; }
+      if (!o.region && s.region) o.region = s.region;
+    });
+  });
+  // 두 표의 학교명이 조금 다를 때(예: 완산중 ↔ 전주완산중) 한쪽만 있는 것끼리 이어 준다
+  Object.keys(m).forEach(function(k){
+    var o = m[k]; if (!o || o.base || !o.proj) return;
+    var hit = Object.keys(m).filter(function(k2){
+      var p = m[k2]; return p && p.base && !p.proj && p.level === o.level && Math.min(k.length, k2.length) >= 3 &&
+        (k.slice(-k2.length) === k2 || k2.slice(-k.length) === k);
+    });
+    if (hit.length === 1){ m[hit[0]].proj = o.proj; m[hit[0]].alias = o.proj.s.name; delete m[k]; }
+  });
+  return m;
+}
+
+/* ---------- 파일 올리기 ---------- */
+function readOne(X, f){
+  return new Promise(function(ok){
+    var rd = new FileReader();
+    rd.onload = function(){
+      try{
+        var wb = X.read(new Uint8Array(rd.result), {type: "array"});
+        var tables = [];
+        wb.SheetNames.forEach(function(sn){ var t = parseSheet(X, wb.Sheets[sn], sn, f.name); if (t) tables.push(t); });
+        ok({name: f.name, size: f.size, tables: tables, error: tables.length ? "" : "학교별 금액 표를 찾지 못했어요. 현황 파일이 맞는지 확인해 주세요."});
+      }catch(e){ ok({name: f.name, size: f.size, tables: [], error: "엑셀을 읽지 못했어요 (" + e.message + ")"}); }
+    };
+    rd.onerror = function(){ ok({name: f.name, size: f.size, tables: [], error: "파일을 열지 못했어요."}); };
+    rd.readAsArrayBuffer(f);
+  });
+}
+function addFiles(list){
+  list = Array.prototype.filter.call(list || [], function(f){ return /\.(xlsx|xls|xlsm)$/i.test(f.name); });
+  if (!list.length){ say("엑셀 파일(.xlsx, .xls)을 올려 주세요.", true); return; }
+  say("파일을 읽는 중이에요…");
+  needX().then(function(X){
+    return Promise.all(list.map(function(f){ return readOne(X, f); }));
+  }).then(function(res){
+    res.forEach(function(r){
+      var i = files.findIndex(function(x){ return x.name === r.name && x.size === r.size; });
+      if (i >= 0) files[i] = r; else files.push(r);
+    });
+    say("");
+    if (!$("jbSchool").value){
+      var pre = ""; try{ pre = localStorage.getItem("budget-jb-school") || localStorage.getItem("budget-S") || ""; }catch(e){}
+      $("jbSchool").value = pre;
+    }
+    renderFiles(); draw();
+  }, function(){ say("엑셀 기능을 불러오지 못했어요. 새로고침한 뒤 다시 올려 주세요.", true); });
+}
+function say(t, bad){ var m = $("jbMsg"); m.textContent = t; m.className = "jb-msg" + (bad ? " err" : ""); }
+
+function renderFiles(){
+  $("jbFiles").innerHTML = files.map(function(f, i){
+    if (f.error) return '<div class="jb-file bad"><span class="nm">' + esc(f.name) + '</span><span class="meta">' + esc(f.error) + '</span><button type="button" class="x" data-jbx="' + i + '" aria-label="빼기">×</button></div>';
+    var kinds = {};
+    f.tables.forEach(function(t){
+      var k = (t.year ? t.year + " " : "") + (t.kind === "base" ? "학교기본운영비 현황" : "통합교부사업비(구 총액배분사업비) 현황");
+      (kinds[k] = kinds[k] || []).push(t.sheet + " " + t.schools.length + "교");
+    });
+    return '<div class="jb-file"><span class="nm">' + esc(f.name) + '</span>' + Object.keys(kinds).map(function(k){
+      return '<span class="jb-tag">' + esc(k) + '</span><span class="meta">' + esc(kinds[k].join(" · ")) + '</span>';
+    }).join("") + '<button type="button" class="x" data-jbx="' + i + '" aria-label="빼기">×</button></div>';
+  }).join("");
+  var ys = years(), sel = $("jbYear"), keep = sel.value;
+  sel.innerHTML = ys.map(function(y){ return '<option value="' + y + '">' + y + '학년도</option>'; }).join("");
+  if (keep && ys.indexOf(+keep) >= 0) sel.value = keep;
+  sel.hidden = ys.length < 2;
+  $("jbPick").hidden = !allTables().length;
+}
+
+/* ---------- 학교 고르기 ---------- */
+function draw(){
+  var year = curYear(), m = schoolsOf(year), keys = Object.keys(m);
+  var q = normName($("jbSchool").value);
+  var chips = $("jbChips"); chips.innerHTML = "";
+  if (!keys.length){ $("jbRes").hidden = true; $("jbCnt").textContent = ""; return; }
+  $("jbCnt").textContent = (year ? year + "학년도 · " : "") + keys.length + "개 학교";
+  var hit = null, cand = [];
+  if (q){
+    if (m[q]) hit = q;
+    cand = keys.filter(function(k){ return k.indexOf(q) >= 0 || (q.length > 2 && q.indexOf(k) >= 0); });
+    if (!hit && cand.length === 1) hit = cand[0];
+  }
+  if (!hit && picked && m[picked] && (!q || cand.indexOf(picked) >= 0)) hit = picked;
+  var show = q ? cand : [];
+  if (show.length > 1 || (!hit && show.length)){
+    chips.innerHTML = show.slice(0, 16).map(function(k){
+      var o = m[k];
+      return '<button type="button" data-jbs="' + esc(k) + '"' + (k === hit ? ' class="on"' : '') + '>' + esc(o.name) + ' <small>' + esc([o.region, (o.pri ? "사립" : "") + o.level].filter(Boolean).join(" · ")) + '</small></button>';
+    }).join("");
+  }
+  if (q && !cand.length){ chips.innerHTML = '<span class="jb-note">‘' + esc($("jbSchool").value) + '’ 학교를 찾지 못했어요. 학교명을 다시 확인해 주세요.</span>'; }
+  if (!q) chips.innerHTML = '<span class="jb-note">학교명을 적으면 그 학교의 배분액과 최소 편성액을 계산해요.</span>';
+  picked = hit;
+  if (!hit){ $("jbRes").hidden = true; lastRes = null; return; }
+  try{ localStorage.setItem("budget-jb-school", m[hit].name); }catch(e){}
+  var prevYear = year ? schoolsOf(year - 1)[hit] : null;
+  renderResult(m[hit], prevYear && (prevYear.base || prevYear.proj) ? prevYear : null);
+}
+
+/* ---------- 계산 (2026 정주고 '예산안 점검' 표 모양: 윗표 = 현황 한 줄, 아래표 = 사업별 편성 점검) ---------- */
+var CHK_COLS = [["kyo", "교당"], ["geup", "급당"], ["hak", "학생당"], ["adj", "연차별 보정지수"], ["act", "학급교육활동비"], ["bld", "건물유지비"], ["sub", "기본운영비 소계"]];
+function pages(pri){
+  return pri ? {lib: "사립(교비) 지침 94쪽", stu: "사립(교비) 지침 92쪽", self: "사립(교비) 지침 92쪽", libop: "사립(교비) 지침 270쪽", inf: "사립(교비) 지침 271쪽", cls: "사립(교비) 지침 266쪽", sp: "사립(교비) 지침 267쪽", info: "사립(교비) 지침 93쪽"}
+             : {lib: "공립 지침 92쪽", stu: "공립 지침 93쪽", self: "공립 지침 93쪽", libop: "통합교부사업비 등 세부사항 219쪽", inf: "통합교부사업비 등 세부사항 220쪽", cls: "통합교부사업비 등 세부사항 215쪽", sp: "통합교부사업비 등 세부사항 216쪽", info: "공립 지침 93쪽"};
+}
+/* 아래표 행: use = 기준금액에 들어가는 칸, base = 기준금액(현황 단위), pm = 비율(천분율) */
+function calc(o){
+  var b = o.base ? o.base.s.f : null, u = o.base ? o.base.t.unit : (o.proj ? o.proj.t.unit : 1000), P = pages(o.pri);
+  var okLib = b && isFinite(b.kyo) && isFinite(b.geup) && isFinite(b.hak);
+  var libBase = okLib ? b.kyo + b.geup + b.hak : NaN, sub = b && isFinite(b.sub) ? b.sub : NaN;
+  function amt(base, pm){ return isFinite(base) ? Math.ceil(base * u * pm / 1000 - 1e-6) : NaN; }
+  var need = "학교기본운영비 현황 파일을 올리면 계산돼요";
+  var R = [
+    {kind: "must", name: "도서구입비", use: ["kyo", "geup", "hak"], base: libBase, rateText: "3.5%", min: amt(libBase, 35), page: P.lib,
+     note: okLib ? "학교도서관 자료 구입(도서·전자자료 구입, 연속간행물·전자자료 구독). 기준 = 교당+급당+학생당(연차별 보정지수 제외)" : need},
+    {kind: "rec", name: "도서관운영비", use: ["kyo", "geup", "hak"], base: libBase, rateText: "1.5%", min: amt(libBase, 15), page: P.libop,
+     note: okLib ? "자료 전산화·장서점검·독서 행사 등. 기준 = 교당+급당+학생당(연차별 보정지수 제외)" : need},
+    {kind: "must", name: "학생자치경비", use: ["sub"], base: sub, rateText: "1.0%", min: amt(sub, 10), page: P.stu,
+     note: isFinite(sub) ? "기준 = 기본운영비 소계(통합교부사업비 제외). 학생회 의견을 들어 공약이행비 편성 권장" : need},
+    {kind: "rec", name: "감염병예방관리", use: ["sub"], base: sub, rateText: "1.0% 내외", min: amt(sub, 10), page: P.inf,
+     note: isFinite(sub) ? "기준 = 기본운영비 소계(통합교부사업비 제외). 방역물품·방역소독(기본 5회). 2027 지침은 '1% 내외'" : need}
+  ];
+  var cls = b ? b.cls : NaN, per = b ? (isFinite(b.per) ? b.per : (isFinite(b.stu) && cls ? b.stu / cls : NaN)) : NaN;
+  var X = [];
+  X.push({kind: "must", name: "학교자치기구 (교사회·직원회·학부모회)", baseText: "—", rateText: "필수", minText: "금액 자율", page: P.self, note: "자치기구 예산은 반드시 편성 (금액은 학교 여건에 맞게)"});
+  X.push({kind: "rec", name: "학급교육활동 경비", baseText: isFinite(cls) ? cls + "학급" : "—", rateText: "학급당 300천원", min: isFinite(cls) ? cls * 300000 : NaN, page: P.cls,
+    note: !isFinite(cls) ? need : "학교기본운영비의 학급당 100천원 포함" + (isFinite(per) && per < 20 ? ". 급당 학생 " + (Math.round(per * 10) / 10) + "명(20명 미만)이라 학급당 250천원(" + won(cls * 250000) + "원)까지 가능" : "")});
+  var spC = Math.max(0, parseInt($("jbSpC").value, 10) || 0), spS = Math.max(0, parseInt($("jbSpS").value, 10) || 0);
+  X.push({kind: "rec", name: "특수학급 운영비", baseText: spC ? spC + "학급·" + spS + "명" : "—", rateText: "급당 3,500천원 + 학생당 500천원", min: spC ? spC * 3500000 + spS * 500000 : NaN, minText: spC ? "" : "해당 없음", page: P.sp,
+    note: spC ? "특수교육활동경비" : "특수학급이 있으면 위 칸에 학급 수·학생 수를 적어 주세요"});
+  if (o.level !== "유"){
+    var gp = o.level === "초" ? 150 : 200;
+    X.push({kind: "ref", name: "정보화기기 구입비", baseText: isFinite(cls) ? cls + "학급" : "—", rateText: "교당 2,000 + 급당 " + gp + "천원", min: isFinite(cls) ? (2000 + gp * cls) * 1000 : NaN, page: P.info, note: "표준기본경비(교당·급당)에 포함해 배분"});
+    X.push({kind: "ref", name: "정보화기기 유지보수비", baseText: isFinite(cls) ? cls + "학급" : "—", rateText: "교당 2,000 + 급당 120천원", min: isFinite(cls) ? (2000 + 120 * cls) * 1000 : NaN, page: P.info, note: "표준기본경비(교당·급당)에 포함해 배분"});
+  }
+  return {R: R, X: X, u: u, b: b};
+}
+
+/* 윗표: 현황 엑셀의 열을 그대로(계열별 학급수 등은 빼고) 2줄 머리글로 */
+function topCols(o){
+  if (!o.base) return [];
+  var t = o.base.t, s = o.base.s, out = [];
+  t.cols.forEach(function(col){
+    var parts = col.parts || [col.label];
+    var parent = parts.length > 1 ? parts[0] : "", child = parts.length > 1 ? parts.slice(1).join(" ") : parts[0];
+    if (/계$/.test(nz(parent)) || /^(구분|비고)$/.test(col.n)) return;
+    child = child.replace(/^\d{2}\.(\d{1,2})-(\d{1,2})월$/, "$1~$2월").replace(/\(100%0$/, "(100%)"); // 원본 엑셀 오타 '(100%0'
+    var it = null; s.items.forEach(function(x){ if (x.c === col.c) it = x; });
+    out.push({parent: parent, child: child, v: it ? it.v : NaN, dec: /급당학생수$/.test(col.n)});
+  });
+  return out;
+}
+function topHtml(cols){
+  var h1 = "", h2 = "", row = "", i = 0;
+  while (i < cols.length){
+    var p = cols[i].parent, j = i;
+    while (p && j + 1 < cols.length && cols[j + 1].parent === p) j++;
+    if (p){ h1 += '<th colspan="' + (j - i + 1) + '">' + esc(p) + '</th>'; for (var k = i; k <= j; k++) h2 += '<th>' + esc(cols[k].child) + '</th>'; }
+    else h1 += '<th rowspan="2">' + esc(cols[i].child) + '</th>';
+    i = j + 1;
+  }
+  cols.forEach(function(c){ row += '<td class="num">' + (isFinite(c.v) ? (c.dec ? k1(c.v) : won(c.v)) : "") + '</td>'; });
+  return '<thead><tr>' + h1 + '</tr><tr>' + h2 + '</tr></thead><tbody><tr>' + row + '</tr></tbody>';
+}
+
+var KIND = {must: "필수", rec: "권장", ref: "기준"};
+function renderResult(o, prev){
+  var b = o.base ? o.base.s.f : null, pj = o.proj ? o.proj.s : null;
+  var u = o.base ? o.base.t.unit : o.proj.t.unit, uName = u === 1000 ? "천원" : "원";
+  var pb = prev && prev.base ? prev.base.s.f : null, pp = prev && prev.proj ? prev.proj.s : null;
+  var tong = b && isFinite(b.tong) ? b.tong : (pj ? pj.total : NaN);
+  var ptong = pb && isFinite(pb.tong) ? pb.tong : (pp ? pp.total : NaN);
+  $("jbRes").hidden = false;
+  $("jbTitle").textContent = (o.year ? o.year : "") + "예산안 점검";
+  $("jbWho").textContent = o.name + (o.region ? " (" + o.region + ")" : "");
+  document.querySelectorAll("#jbRes .jb-unit")[0].textContent = "(단위: " + uName + ")";
+
+  var tc = topCols(o);
+  $("jbTop").innerHTML = tc.length ? topHtml(tc) : '<tbody><tr><td>학교기본운영비 현황 파일을 올리면 이 표가 채워져요.' + (isFinite(tong) ? " (통합교부사업비 " + won(tong) + uName + ")" : "") + '</td></tr></tbody>';
+
+  var msg = "";
+  if (prev && (pb || pp)){
+    var d = [];
+    if (b && pb) d.push("기본운영비 소계 " + won(pb.sub) + " → " + won(b.sub) + " (" + sign(b.sub - pb.sub) + ")");
+    if (isFinite(tong) && isFinite(ptong)) d.push("통합교부사업비(구 총액배분사업비) " + won(ptong) + " → " + won(tong) + " (" + sign(tong - ptong) + ")");
+    if (b && pb) d.push("전출액 " + won(pb.trans) + " → " + won(b.trans) + " (" + sign(b.trans - pb.trans) + ")");
+    if (d.length) msg += '<p class="jb-msg">전년(' + (o.year - 1) + ') 대비, ' + uName + ': ' + esc(d.join(" · ")) + '</p>';
+  }
+  if (o.alias) msg += '<p class="jb-msg">사업별 현황에는 학교명이 ‘' + esc(o.alias) + '’(으)로 적혀 있어 같은 학교로 이었어요. 맞는지 확인해 주세요.</p>';
+  if (b && pj && isFinite(b.tong) && Math.abs(b.tong - pj.total) > 0.5)
+    msg += '<p class="jb-msg err">두 파일의 통합교부사업비가 달라요: 학교기본운영비 현황 ' + won(b.tong) + ' / 사업별 현황 합계 ' + won(pj.total) + ' (' + uName + ')</p>';
+  else if (b && pj) msg += '<p class="jb-msg">두 파일의 통합교부사업비 금액이 같아요 (' + won(pj.total) + uName + ').</p>';
+  if (pj && Math.abs(pj.sum - pj.total) > 0.5) msg += '<p class="jb-msg err">사업별 금액을 더한 값(' + won(pj.sum) + ')이 엑셀의 합계(' + won(pj.total) + ')와 달라요.</p>';
+  $("jbStats").innerHTML = msg + '<p class="jb-print-head">' + (o.pri ? "사립" : "공립") + ' ' + esc(o.level || "") + ' · 출처: ' + esc([o.base && o.base.t.file, o.proj && o.proj.t.file].filter(Boolean).join(", ")) + '</p>';
+
+  // 아래표: 사업별 편성 점검
+  var c = calc(o);
+  var head = '<thead><tr><th>사업명</th>' + CHK_COLS.map(function(x){ return '<th class="num">' + x[1] + '</th>'; }).join("") +
+             '<th class="num">기준금액</th><th>권장비율</th><th class="num">예산 편성액</th><th>비고</th></tr></thead><tbody>';
+  var body = c.R.map(function(r){
+    return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.note) + '</small></td>' +
+      CHK_COLS.map(function(x){ var v = c.b ? c.b[x[0]] : NaN; return '<td class="num ' + (r.use.indexOf(x[0]) >= 0 ? "jb-use" : "jb-ctx") + '">' + (isFinite(v) ? won(v) : "") + '</td>'; }).join("") +
+      '<td class="num">' + won(r.base) + '</td><td>' + esc(r.rateText) + '</td><td class="num min">' + won(r.min) + '</td>' +
+      '<td><span class="jb-kind ' + r.kind + '">' + KIND[r.kind] + '</span><small>' + esc(r.page) + '</small></td></tr>';
+  }).join("");
+  body += '<tr class="sect"><td colspan="' + (CHK_COLS.length + 5) + '">그 밖의 지침 기준</td></tr>';
+  body += c.X.map(function(r){
+    return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.note) + '</small></td><td colspan="' + CHK_COLS.length + '"></td>' +
+      '<td class="num">' + esc(r.baseText) + '</td><td>' + esc(r.rateText) + '</td><td class="num min">' + (isFinite(r.min) ? won(r.min) : esc(r.minText || "—")) + '</td>' +
+      '<td><span class="jb-kind ' + r.kind + '">' + KIND[r.kind] + '</span><small>' + esc(r.page) + '</small></td></tr>';
+  }).join("");
+  $("jbRules").innerHTML = head + body + '</tbody>';
+
+  // 사업별 내역
+  var ph = '<thead><tr><th>순</th><th>사업명</th><th class="num">' + uName + '</th><th class="num">원</th></tr></thead><tbody>';
+  if (pj){
+    pj.proj.forEach(function(it, i){ ph += '<tr><td>' + (i + 1) + '</td><td>' + esc(it.label) + '</td><td class="num">' + won(it.v) + '</td><td class="num">' + won(it.v * u) + '</td></tr>'; });
+    ph += '<tr class="total"><td></td><td>합계 (' + pj.proj.length + '개 사업)</td><td class="num">' + won(pj.total) + '</td><td class="num">' + won(pj.total * u) + '</td></tr>';
+  } else ph += '<tr><td colspan="4">통합교부사업비(구 총액배분사업비) 학교별 현황 파일을 올리면 사업별 내역이 나와요.</td></tr>';
+  $("jbProj").innerHTML = ph + '</tbody>';
+
+  lastRes = {o: o, b: b, pj: pj, u: u, uName: uName, tong: tong, c: c, top: tc};
+}
+function sign(d){ return (d >= 0 ? "+" : "") + won(d); }
+
+/* ---------- 결과 엑셀 받기 (ExcelJS: 점검표 모양, 비고 필수·권장 색) ---------- */
+function needEJ(){
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  function add(src){
+    return new Promise(function(ok, no){
+      var s = document.createElement("script"); s.src = src;
+      s.onload = function(){ window.ExcelJS ? ok(window.ExcelJS) : no(new Error("exceljs")); };
+      s.onerror = function(){ s.remove(); no(new Error("load")); };
+      document.head.appendChild(s);
+    });
+  }
+  return add("lib/exceljs.min.js").catch(function(){ return add("https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"); });
+}
+function exportXl(){
+  if (!lastRes) return;
+  var btn = $("jbXl"); btn.disabled = true;
+  needEJ().then(function(EJ){
+    var L = lastRes, o = L.o, u = L.u, c = L.c;
+    var wb = new EJ.Workbook();
+    var ws = wb.addWorksheet("예산안 점검", {pageSetup: {paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: {left: .4, right: .4, top: .5, bottom: .5, header: .2, footer: .2}}});
+    var thin = {style: "thin", color: {argb: "FF9AA8B8"}}, box = {top: thin, left: thin, bottom: thin, right: thin};
+    var HEAD = "FFE8EEF6", FONT = "맑은 고딕";
+    function cell(r, col, v, opt){
+      var x = ws.getCell(r, col); x.value = v; opt = opt || {};
+      x.font = {name: FONT, size: opt.size || 10, bold: !!opt.bold, color: opt.color ? {argb: opt.color} : undefined};
+      x.alignment = {vertical: "middle", horizontal: opt.al || (typeof v === "number" ? "right" : "center"), wrapText: true};
+      if (opt.box !== false) x.border = box;
+      if (opt.fill) x.fill = {type: "pattern", pattern: "solid", fgColor: {argb: opt.fill}};
+      if (typeof v === "number") x.numFmt = opt.fmt || "#,##0";
+      return x;
+    }
+    var tc = L.top, W = Math.max(tc.length, CHK_COLS.length + 5);
+    ws.mergeCells(1, 1, 1, W); cell(1, 1, (o.year || "") + "예산안 점검", {size: 16, bold: true, box: false});
+    ws.getRow(1).height = 30;
+    ws.mergeCells(2, 1, 2, W);
+    cell(2, 1, o.name + (o.region ? " (" + o.region + ")" : "") + " · 출처: " + [o.base && o.base.t.file, o.proj && o.proj.t.file].filter(Boolean).join(", "), {size: 9, al: "left", box: false, color: "FF6B7C90"});
+    var r = 4;
+    if (tc.length){
+      cell(r - 1, 1, "학교기본운영비 현황 (단위: " + L.uName + ")", {bold: true, al: "left", box: false});
+      var i = 0;
+      while (i < tc.length){
+        var p = tc[i].parent, j = i;
+        while (p && j + 1 < tc.length && tc[j + 1].parent === p) j++;
+        if (p){ if (j > i) ws.mergeCells(r, i + 1, r, j + 1); cell(r, i + 1, p, {bold: true, fill: HEAD}); for (var k = i; k <= j; k++) cell(r + 1, k + 1, tc[k].child, {bold: true, fill: HEAD}); }
+        else { ws.mergeCells(r, i + 1, r + 1, i + 1); cell(r, i + 1, tc[i].child, {bold: true, fill: HEAD}); }
+        i = j + 1;
+      }
+      tc.forEach(function(x, k){ cell(r + 2, k + 1, isFinite(x.v) ? x.v : "", {fmt: x.dec ? "#,##0.0" : "#,##0"}); });
+      ws.getRow(r).height = 22; ws.getRow(r + 1).height = 44; ws.getRow(r + 2).height = 20;
+      r += 4;
+    }
+    cell(r - 1, 1, "사업별 편성 점검 (기준금액: " + L.uName + " · 예산 편성액: 원)", {bold: true, al: "left", box: false});
+    var hd = ["사업명"].concat(CHK_COLS.map(function(x){ return x[1]; }), ["기준금액", "권장비율", "예산 편성액", "비고", "근거"]);
+    hd.forEach(function(h, k){ cell(r, k + 1, h, {bold: true, fill: HEAD}); });
+    ws.getRow(r).height = 30; r++;
+    var KFILL = {must: ["FFFBECEA", "FFC2473B"], rec: ["FFEAF3FF", "FF2775CE"], ref: ["FFF1F4F8", "FF4A5B70"]};
+    c.R.forEach(function(x){
+      cell(r, 1, x.name, {al: "left", bold: true});
+      CHK_COLS.forEach(function(cc, k){ var v = c.b ? c.b[cc[0]] : NaN; cell(r, k + 2, isFinite(v) ? v : "", {fill: x.use.indexOf(cc[0]) >= 0 ? "FFFFF6D4" : "FFE6F4EC"}); });
+      var n = CHK_COLS.length + 2;
+      cell(r, n, isFinite(x.base) ? x.base : ""); cell(r, n + 1, x.rateText); cell(r, n + 2, isFinite(x.min) ? x.min : "", {bold: true});
+      cell(r, n + 3, KIND[x.kind], {bold: true, fill: KFILL[x.kind][0], color: KFILL[x.kind][1]}); cell(r, n + 4, x.page, {size: 9, al: "left"});
+      r++;
+    });
+    ws.mergeCells(r, 1, r, hd.length); cell(r, 1, "그 밖의 지침 기준", {bold: true, al: "left", fill: "FFF3F7FC"}); r++;
+    c.X.forEach(function(x){
+      cell(r, 1, x.name, {al: "left", bold: true});
+      ws.mergeCells(r, 2, r, CHK_COLS.length + 1); cell(r, 2, x.note, {size: 9, al: "left"});
+      var n = CHK_COLS.length + 2;
+      cell(r, n, x.baseText); cell(r, n + 1, x.rateText); cell(r, n + 2, isFinite(x.min) ? x.min : (x.minText || ""), {bold: true});
+      cell(r, n + 3, KIND[x.kind], {bold: true, fill: KFILL[x.kind][0], color: KFILL[x.kind][1]}); cell(r, n + 4, x.page, {size: 9, al: "left"});
+      r++;
+    });
+    r++;
+    ws.mergeCells(r, 1, r, hd.length);
+    cell(r, 1, "예산 편성액 = 기준금액 × 권장비율(원 단위 올림)의 최소 금액. 노란 칸 = 기준금액에 들어간 금액. 도서구입비·도서관운영비 기준 = 교당+급당+학생당(연차별 보정지수 제외), 학생자치경비·감염병예방관리 기준 = 기본운영비 소계(통합교부사업비 제외).", {size: 9, al: "left", box: false, color: "FF6B7C90"});
+    var widths = [22]; for (var q = 1; q < Math.max(W, hd.length); q++) widths.push(12);
+    widths[CHK_COLS.length + 2] = 11; widths[CHK_COLS.length + 4] = 9; widths[CHK_COLS.length + 5] = 22;
+    widths.forEach(function(wd, k){ ws.getColumn(k + 1).width = wd; });
+
+    if (L.pj){
+      var w2 = wb.addWorksheet("통합교부사업비");
+      w2.getColumn(1).width = 6; w2.getColumn(2).width = 46; w2.getColumn(3).width = 14; w2.getColumn(4).width = 16;
+      var ws0 = ws; ws = w2;
+      ws.mergeCells(1, 1, 1, 4); cell(1, 1, "통합교부사업비(구 총액배분사업비) 사업별 내역 — " + (o.year ? o.year + "학년도 " : "") + o.name, {size: 13, bold: true, box: false});
+      ["순", "사업명", L.uName, "원"].forEach(function(h, k){ cell(3, k + 1, h, {bold: true, fill: HEAD}); });
+      L.pj.proj.forEach(function(it, k){ cell(4 + k, 1, k + 1); cell(4 + k, 2, it.label.replace(/\s+/g, " "), {al: "left"}); cell(4 + k, 3, it.v); cell(4 + k, 4, it.v * u); });
+      var e = 4 + L.pj.proj.length; cell(e, 1, ""); cell(e, 2, "합계", {bold: true}); cell(e, 3, L.pj.total, {bold: true}); cell(e, 4, L.pj.total * u, {bold: true});
+      ws = ws0;
+    }
+    return wb.xlsx.writeBuffer();
+  }).then(function(buf){
+    var o = lastRes.o, name = (o.year ? o.year : "") + "예산안점검_" + o.name.replace(/[\\\/:*?"<>|\s]/g, "") + ".xlsx";
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+    a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }).catch(function(){ say("엑셀 기능을 불러오지 못했어요. 새로고침한 뒤 다시 눌러 주세요.", true); })
+    .then(function(){ btn.disabled = false; });
+}
+
+/* ---------- 이벤트 ---------- */
+var drop = $("jbDrop");
+["dragenter", "dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+["dragleave", "drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+drop.addEventListener("drop", function(e){ addFiles(e.dataTransfer && e.dataTransfer.files); });
+$("jbFile").addEventListener("change", function(){ addFiles(this.files); this.value = ""; });
+$("jbFiles").addEventListener("click", function(e){
+  var x = e.target.closest("[data-jbx]"); if (!x) return;
+  files.splice(+x.dataset.jbx, 1); renderFiles(); draw();
+});
+$("jbChips").addEventListener("click", function(e){
+  var s = e.target.closest("[data-jbs]"); if (!s) return;
+  var o = schoolsOf(curYear())[s.dataset.jbs]; if (!o) return;
+  picked = s.dataset.jbs; $("jbSchool").value = o.name; draw();
+});
+$("jbSchool").addEventListener("input", draw);
+$("jbYear").addEventListener("change", draw);
+$("jbSpC").addEventListener("input", draw);
+$("jbSpS").addEventListener("input", draw);
+$("jbXl").addEventListener("click", exportXl);
+$("jbPrint").addEventListener("click", function(){ window.print(); });
+$("jbClear").addEventListener("click", function(){
+  if (!confirm("올린 파일과 계산 결과를 모두 지울까요?")) return;
+  files = []; picked = null; lastRes = null; renderFiles(); draw(); say("");
+});
+if (location.hash === "#jb" || location.hash === "#box"){ var go = document.querySelector('[data-go="' + location.hash.slice(1) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
 })();
 </script>
 <script src="design/dashboard.js?v=20261201-g2027pri2"></script>
