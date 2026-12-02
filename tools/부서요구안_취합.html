@@ -2225,5 +2225,5 @@
  html body>.wrap{padding:0 0 8px!important;max-width:none!important}
 }
 </style>
-<script>/* 높이를 본예산 화면에 알림 */(function(){var last=0;function h(){var w=document.querySelector("body>.wrap")||document.body;var v=Math.ceil(w.getBoundingClientRect().bottom+(window.scrollY||0))+4;if(v!==last){last=v;try{parent.postMessage({budgetReqH:v},"*")}catch(e){}}}
+<script>/* 높이를 본예산 화면에 알림 */(function(){var last=0;function h(){var v=0;[].forEach.call(document.body.children,function(e){if(e.tagName!=="SCRIPT"&&getComputedStyle(e).display!=="none"&&getComputedStyle(e).position!=="fixed"){v=Math.max(v,e.getBoundingClientRect().bottom)}});v=Math.ceil(v+(window.scrollY||0))+4;if(v!==last){last=v;try{parent.postMessage({budgetReqH:v},"*")}catch(e){}}}
 window.addEventListener("load",h);document.addEventListener("click",function(){setTimeout(h,30)});if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,800);})();</script>
