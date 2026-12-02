@@ -3,21 +3,13 @@
   const view = document.getElementById('view');
   const steps = document.getElementById('steps');
   let selected = 0, version = '', docSelections = [];
-  const homeHero = document.querySelector('.hero');
-  homeHero.innerHTML = '<div class="budget-welcome">교행e와 함께하는 예산 편성</div><h1><span class="budget-title-line">학교 예산 편성,</span><span class="budget-title-line">차근차근 준비하세요.</span></h1><p>학교 유형을 선택하면 편성 절차와 공문 문안을 확인할 수 있어요.</p><div class="budget-welcome-mascot" role="img" aria-label="서류를 들고 안내하는 교행이"></div>';
   const basis = document.querySelector('.howto .basis') || document.querySelector('.basis-card');
   const guideline = document.createElement('details'); guideline.className = 'budget-guideline';
   const guidelineSummary = document.createElement('summary');
   guidelineSummary.innerHTML = '<span class="budget-guideline-label">적용 지침</span><strong>2027학년도 공립·사립 지침 반영</strong><span class="budget-guideline-note">공립은 최종 지침 나오면 추후 수정</span>';
-  guideline.append(guidelineSummary); if (basis) guideline.append(basis); homeHero.after(guideline);
+  guideline.append(guidelineSummary); if (basis) guideline.append(basis); document.querySelector('.pick').after(guideline);
   const workGuideline = guideline.cloneNode(true); workGuideline.classList.add('budget-work-guideline');
   document.querySelector('.vhead').after(workGuideline);
-  document.querySelectorAll('.pickcard').forEach((card, index) => {
-    const icon = document.createElement('span'); icon.className = 'budget-choice-icon'; icon.setAttribute('aria-hidden', 'true');
-    icon.classList.add(index === 0 ? 'budget-character-male' : 'budget-character-female');
-    card.prepend(icon);
-  });
-
   const workspace = document.createElement('div'); workspace.className = 'budget-workspace';
   const rail = document.createElement('aside'); rail.className = 'budget-rail';
   rail.setAttribute('aria-label', '예산편성 단계');
@@ -73,9 +65,7 @@
         const label = document.createElement('summary'); label.textContent = '이 단계의 기준과 참고사항';
         details.append(label, law); task.append(details);
       }
-      const help = document.createElement('p'); help.className = 'budget-task-note';
-      help.textContent = '체크한 항목은 이 브라우저에 저장됩니다. 필요한 문안을 확인하고 붙임 서식을 준비하세요.';
-      task.append(help); docsColumn.append(docTitle);
+      docsColumn.append(docTitle);
       const tabs = document.createElement('div'); tabs.className = 'budget-doc-tabs';
       docs.forEach((doc, k) => {
         const tab = document.createElement('button'); tab.type = 'button';
@@ -83,7 +73,22 @@
         tab.addEventListener('click', () => { docSelections[i] = k; chooseDoc(step, k); }); tabs.append(tab);
       });
       if (docs.length > 1) docsColumn.append(tabs);
-      docs.forEach(doc => docsColumn.append(doc));
+      docs.forEach(doc => {
+        const body = doc.querySelector('.doc-body');
+        const lines = body.textContent.split('\n');
+        const formatted = document.createDocumentFragment();
+        lines.forEach((line, i) => {
+          if (i) formatted.append('\n');
+          const row = document.createElement('span');
+          row.className = 'budget-doc-line';
+          const spaces = line.match(/^ */)[0].length;
+          row.style.setProperty('--line-indent', (spaces * .25) + 'em');
+          row.textContent = line;
+          formatted.append(row);
+        });
+        body.replaceChildren(formatted);
+        docsColumn.append(doc);
+      });
       body.append(task, docsColumn); chooseDoc(step, Math.min(docSelections[i] || 0, docs.length - 1));
     });
     select(selected);
@@ -99,29 +104,66 @@
 })();
 
 
-/* Readable budget workspace: presentation only. */
-(() => {
- document.body.classList.add('budget-readable');
- const brand=document.querySelector('.top .brand');
- if(brand) brand.innerHTML='<img class="budget-brand-logo" src="design/brand-logo.png" alt="교행e"><span class="budget-brand-name">본예산 길라잡이</span>';
- const top=document.querySelector('.top-in');
- const contact=document.querySelector('a[href*="open.kakao.com"]');
- if(top && contact){ const chat=contact.cloneNode(true);chat.className='budget-chat';chat.textContent='문의·건의 ↗';top.append(chat); }
- const heading=document.querySelector('.vhead');
- if(heading){const mascot=document.createElement('div');mascot.className='budget-work-mascot';mascot.setAttribute('role','img');mascot.setAttribute('aria-label','교행이');heading.append(mascot);}
- const dates=document.querySelector('#vars .dates');
- if(dates){const details=document.createElement('details');details.className='budget-date-details';const summary=document.createElement('summary');summary.textContent='공문 날짜·장소 더 보기';dates.before(details);details.append(summary,dates);}
- const credit=document.querySelector('footer.credit');
- if(credit && contact){credit.replaceChildren();const author=document.createElement('div');author.textContent='제작자: 정주고등학교 박지은';const link=contact.cloneNode(true);link.textContent='문의·건의: 카카오톡 오픈채팅 ↗';credit.append(author,link);}
-})();
 
-/* BANNER-IMAGE-20261106: 그림 배너(글씨·캐릭터 포함, 법인회계·교복과 같은 시리즈). 원래 제목 글은 화면 읽기용으로 남긴다. */
-(()=>{
- const hero=document.querySelector('#home>.hero');if(!hero)return;
- const copy=document.createElement('div');copy.className='budget-banner-copy';copy.append(...hero.childNodes);
- const picture=document.createElement('picture');
- const narrow=document.createElement('source');narrow.media='(max-width:560px)';narrow.srcset='design/budget-banner-narrow.webp';
- const image=document.createElement('img');image.className='budget-banner-image';image.src='design/budget-banner-wide.webp';
- image.alt='교행e의 본예산 길라잡이 — 편성 절차부터 내부결재·붙임 서식까지 한곳에서';image.width=3300;image.height=440;image.decoding='async';
- picture.append(narrow,image);hero.replaceChildren(picture,copy);hero.classList.add('budget-image-hero');
+/* Shared minimal site navigation, using the existing page buttons. */
+(() => {
+  const top = document.querySelector('.top-in');
+  const brand = top.querySelector('.brand');
+  brand.innerHTML = '<img class="budget-brand-logo" src="design/brand-logo.webp" alt="교행e">';
+  brand.setAttribute('aria-label', '본예산 길라잡이 홈');
+  top.insertAdjacentHTML('afterbegin', '<svg class="budget-logo-filter" aria-hidden="true" width="0" height="0"><filter id="budget-muted-logo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".118 .118 .325 .325 .325"/><feFuncG type="table" tableValues=".227 .227 .510 .510 .510"/><feFuncB type="table" tableValues=".373 .373 .706 .706 .706"/></feComponentTransfer></filter></svg>');
+  const nav = document.createElement('nav');
+  nav.id = 'budget-menu';
+  nav.setAttribute('aria-label', '주 메뉴');
+  nav.innerHTML = '<button type="button" data-home>홈</button><button type="button" data-go="pub">공립 학교회계</button><button type="button" data-go="pri">사립 교비회계</button><button type="button" data-go="box">도구함</button>';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'budget-menu-toggle';
+  toggle.textContent = '☰';
+  toggle.setAttribute('aria-label', '메뉴');
+  toggle.setAttribute('aria-controls', nav.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') === 'false')));
+  nav.addEventListener('click', closeMenu);
+  top.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+
+  const chat = top.querySelector('.budget-chat');
+  top.append(toggle, nav, chat);
+
+  const views = ['home', 'view', 'toolbox', 'jbtool'].map(id => document.getElementById(id));
+  function markCurrentPage() {
+    const active = views[0].hidden ? (views[1].hidden ? 'box' : (views[1].classList.contains('v-pri') ? 'pri' : 'pub')) : '';
+    for (const button of nav.children) {
+      if ((button.dataset.go || '') === active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  const observer = new MutationObserver(markCurrentPage);
+  views.forEach(section => observer.observe(section, { attributes: true, attributeFilter: ['hidden', 'class'] }));
+  markCurrentPage();
+
+  const hero = document.querySelector('#home .hero');
+  hero.querySelector('h1').textContent = '교행e의 본예산 길라잡이';
+  hero.querySelector('p').textContent = '학교 유형을 고르면 본예산 편성 일정, 내부결재 문안, 붙임 서식을 확인할 수 있어요.';
+
+  const dates = document.querySelector('#vars .dates');
+  const dateDetails = document.createElement('details');
+  dateDetails.className = 'budget-date-details';
+  const dateSummary = document.createElement('summary');
+  dateSummary.textContent = '공문 날짜·장소 입력';
+  dates.before(dateDetails);
+  dateDetails.append(dateSummary, dates);
+
+  document.querySelector('.howto-video').textContent = '사용법 영상 보기 (유튜브) ↗';
+  const tools = document.getElementById('jbtool');
+  for (const [selector, prefix] of [['.jb-safe', '🔒 '], ['#jbXl', '⬇ '], ['#jbClear', '🗑 '], ['.jb-howto > div:last-child p b', '⬇ ']]) {
+    const element = tools.querySelector(selector);
+    element.textContent = element.textContent.replace(prefix, '');
+  }
 })();

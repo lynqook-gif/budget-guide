@@ -259,7 +259,6 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
   .step,.sched,.doc{break-inside:avoid;box-shadow:none}
 }
 </style>
-<link rel="stylesheet" href="design/dashboard.css?v=20261116-links1">
 <style id="readable">
 /* 읽기 쉽게: 처음 쓰는 사람도 편하도록 글씨 크기만 키움 (모양·색은 design/ 그대로) */
 @media screen{
@@ -305,8 +304,10 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
 .tb-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;cursor:pointer;font-size:15px;color:var(--ink-2);line-height:1.65;transition:border-color .15s,transform .15s}
 .tb-card:hover{border-color:var(--green);transform:translateY(-2px)}
 .tb-card b{font-size:19px;color:var(--navy)}
-.tb-tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--green)}
 .tb-go{margin-top:4px;font-weight:700;color:var(--green)}
+.tb-wrap{max-width:1130px;margin:0 auto}
+.tb-frame{display:block;width:100%;height:900px;border:0;background:transparent}
+@media print{.tb-wrap .jb-back,.tb-wrap .jb-head{display:none!important}}
 .jb-back{margin:0 0 10px}
 .jb-back button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;font-size:14.5px;color:var(--navy);cursor:pointer}
 @media (max-width:760px){.tb-list{grid-template-columns:1fr}}
@@ -420,6 +421,7 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
   body.jb-on .jb-chk td small{font-size:7pt}
 }
 </style>
+<link rel="stylesheet" href="design/dashboard.css?v=20261202-shortcuts2">
 </head>
 <body>
 
@@ -428,6 +430,7 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
     <button class="brand" type="button" data-home><span>교행<span class="e">e</span>의 본예산 길라잡이</span></button>
     <span class="ver" id="verName"></span>
     <button class="switch" type="button" data-home id="switchBtn" hidden>홈</button>
+    <a class="budget-chat" href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener">문의·건의 ↗</a>
   </div>
 </header>
 
@@ -436,7 +439,7 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
   <section id="home">
     <div class="hero">
       <h1>본예산 편성, 절차마다 내부결재까지</h1>
-      <p>우리 학교에 맞는 쪽을 고르면 편성 일정과 단계별 내부결재 제목·본문, 붙임 한글 서식이 나옵니다.</p>
+      <p>우리 학교에 맞는 쪽을 고르면 편성 일정과 단계별 내부결재 제목·본문, 붙임 한글 서식이 나와요.</p>
     </div>
     <div class="pick">
       <button class="pickcard" type="button" data-go="pub">
@@ -466,9 +469,9 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
         <h2>도구함</h2>
         <p>전북교육청 공문 엑셀로 바로 계산하는 예산 도구 모음</p>
         <ul>
-          <li>전북 예산도구 — 2027예산안 점검</li>
-          <li>학교기본운영비·통합교부사업비 현황 엑셀 올리기</li>
+          <li>예산 편성 도구 — 기준액 계산(예산안 점검)</li>
           <li>도서구입비 3.5%·학생자치경비 1% 등 편성액 계산</li>
+          <li>부서 요구안 서식 만들기·취합</li>
         </ul>
         <span class="go">도구함 열기 →</span>
       </button>
@@ -487,30 +490,79 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <div class="updates">
         <h3>업데이트</h3>
         <ul>
-          <li><time>2026. 12. 1.</time><span>첫 화면에 세 번째 카드 <b>도구함</b>을 새로 만들고, 그 안에 <b>전북 예산도구(예산안 점검)</b>를 넣었어요.<br>· 전북교육청 예산편성 지침 공문에 붙어 오는 엑셀(학교기본운영비 현황, 통합교부사업비(구 총액배분사업비) 학교별 현황)을 올리고 학교를 고르면 배분액과 사업별 내역이 정리돼요.<br>· 결과는 학교 예산안 점검표 모양(윗줄 현황 + 사업별 편성 점검: 도서구입비 3.5%·도서관운영비 1.5%·학생자치경비 1%·감염병예방관리 1% 내외 등)으로 근거 쪽수와 함께 나오고, 엑셀로 받거나 인쇄(PDF)할 수 있어요. 파일은 브라우저 안에서만 읽어요.</span></li>
-          <li><time>2026. 12. 1.</time><span><b>2027학년도 지침</b>을 반영했어요.<br>· <b>사립(교비회계)</b>: 2027학년도 사학기관 지침 반영 — 통합교부사업비·사용자부담수입 명칭, 세입 구조, 재정정보 자동공개, 9대 역점과제·필수 편성(도서관 자료 3.5%, 학생자치 1%), 법인 전출금 확인, 확인사항 서식 [서식36]<br>· <b>공립(학교회계)</b>: 2027학년도 지침을 먼저 반영했어요. 최종 지침이 나오면 추후 다시 수정할 예정이에요.<br>· 서식 맞춤법을 고치고, 가정통신문 서식 속 누리집 링크를 정리했어요.</span></li>
+          <li>
+            <time datetime="2026-12-02">2026. 12. 2.</time>
+            <div class="update-copy">
+              <p class="update-title">사이트를 <b>새 모습</b>으로 바꿨어요.</p>
+              <span class="update-detail">화면을 깔끔하게 정리했어요.</span>
+              <span class="update-detail">도구함에서 <b>기준액 계산</b>과 <b>부서 요구안 취합</b>을 바로 골라요.</span>
+              <span class="update-detail">예전 화면이 보이면 Ctrl+F5를 눌러 주세요.</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-12-01">2026. 12. 1.</time>
+            <div class="update-copy">
+              <p class="update-title">첫 화면에 세 번째 카드 <b>도구함</b>을 새로 만들고, 그 안에 <b>전북 예산도구(예산안 점검)</b>를 넣었어요.</p>
+              <span class="update-detail">전북교육청 예산편성 지침 공문에 붙어 오는 엑셀(학교기본운영비 현황, 통합교부사업비(구 총액배분사업비) 학교별 현황)을 올리고 학교를 고르면 배분액과 사업별 내역이 정리돼요.</span>
+              <span class="update-detail">결과는 학교 예산안 점검표 모양(윗줄 현황 + 사업별 편성 점검: 도서구입비 3.5%·도서관운영비 1.5%·학생자치경비 1%·감염병예방관리 1% 내외 등)으로 근거 쪽수와 함께 나오고, 엑셀로 받거나 인쇄(PDF)할 수 있어요. 파일은 브라우저 안에서만 읽어요.</span>
+              <span class="update-detail">도구함에 <b>부서 요구안 취합</b>을 넣었어요.</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-12-01">2026. 12. 1.</time>
+            <div class="update-copy">
+              <p class="update-title"><b>2027학년도 지침</b>을 반영했어요.</p>
+              <span class="update-detail"><b>사립(교비회계)</b>: 2027학년도 사학기관 지침 반영 — 통합교부사업비·사용자부담수입 명칭, 세입 구조, 재정정보 자동공개, 9대 역점과제·필수 편성(도서관 자료 3.5%, 학생자치 1%), 법인 전출금 확인, 확인사항 서식 [서식36]</span>
+              <span class="update-detail"><b>공립(학교회계)</b>: 2027학년도 지침을 먼저 반영했어요. 최종 지침이 나오면 추후 다시 수정할 예정이에요.</span>
+              <span class="update-detail">서식 맞춤법을 고치고, 가정통신문 서식 속 누리집 링크를 정리했어요.</span>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
     <section class="sites">
       <h3>교행e 사이트 바로가기</h3>
       <div>
-        <a href="https://jeonbuk-gyohaeng.pages.dev/" target="_blank" rel="noopener"><span>전북교행길라잡이</span><span aria-hidden="true">↗</span></a>
-        <a href="https://law.lynqook.workers.dev/" target="_blank" rel="noopener"><span>법인회계Master</span><span aria-hidden="true">↗</span></a>
-        <a href="https://lynqook-gif.github.io/food/" target="_blank" rel="noopener"><span>식단표 편집기</span><span aria-hidden="true">↗</span></a>
-        <a href="https://gyobok-guide.lynqook.workers.dev/" target="_blank" rel="noopener"><span>교복길라잡이</span><span aria-hidden="true">↗</span></a>
-        <a href="https://lynqook-gif.github.io/meal-check/" target="_blank" rel="noopener"><span>급식췍</span><span aria-hidden="true">↗</span></a>
-        <a href="https://jaemul.lynqook.workers.dev/" target="_blank" rel="noopener"><span>재물콕</span><span aria-hidden="true">↗</span></a>
+        <a href="https://jeonbuk-gyohaeng.pages.dev/" target="_blank" rel="noopener">
+            <img class="site-icon" src="design/shortcuts/portal.svg" width="40" height="40" alt="">
+            <span class="site-copy"><strong>전북교행길라잡이</strong><small>행정 계산기·도구 모음</small></span>
+            <span class="site-arrow" aria-hidden="true">↗</span>
+          </a>
+        <a href="https://law.lynqook.workers.dev/" target="_blank" rel="noopener">
+            <img class="site-icon" src="design/shortcuts/law.svg" width="40" height="40" alt="">
+            <span class="site-copy"><strong>법인회계Master</strong><small>법인 예산·결산·이사회</small></span>
+            <span class="site-arrow" aria-hidden="true">↗</span>
+          </a>
+        <a href="https://lynqook-gif.github.io/food/" target="_blank" rel="noopener">
+            <img class="site-icon" src="design/shortcuts/food.svg" width="40" height="40" alt="">
+            <span class="site-copy"><strong>식단표 편집기</strong><small>식단표 작성·인쇄</small></span>
+            <span class="site-arrow" aria-hidden="true">↗</span>
+          </a>
+        <a href="https://gyobok-guide.lynqook.workers.dev/" target="_blank" rel="noopener">
+            <img class="site-icon" src="design/shortcuts/uniform.svg" width="40" height="40" alt="">
+            <span class="site-copy"><strong>교복길라잡이</strong><small>교복 학교주관구매 안내</small></span>
+            <span class="site-arrow" aria-hidden="true">↗</span>
+          </a>
+        <a href="https://lynqook-gif.github.io/meal-check/" target="_blank" rel="noopener">
+            <img class="site-icon" src="design/shortcuts/meal-check.svg" width="40" height="40" alt="">
+            <span class="site-copy"><strong>급식췍</strong><small>급식 체크</small></span>
+            <span class="site-arrow" aria-hidden="true">↗</span>
+          </a>
+        <a href="https://jaemul.lynqook.workers.dev/" target="_blank" rel="noopener">
+            <img class="site-icon" src="design/shortcuts/inventory.svg" width="40" height="40" alt="">
+            <span class="site-copy"><strong>재물콕</strong><small>휴대폰으로 재물조사</small></span>
+            <span class="site-arrow" aria-hidden="true">↗</span>
+          </a>
       </div>
     </section>
     <div class="howto">
       <h3>사용 방법</h3>
       <p><a class="howto-video" href="https://youtu.be/iNwpc6ux4eA" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none;">▶ 사용법 영상 보기 (유튜브)</a></p>
       <ol>
-        <li>공립 또는 사립을 고르고, 위쪽에 <b>학교명·학년도</b>(사립은 법인명도)를 적으세요. 아래 일정과 공문 문구가 그 값으로 바뀝니다.</li>
-        <li>단계별 카드에서 <b>제목 복사 · 본문 복사</b>를 눌러 업무관리시스템(K-에듀파인) 기안문에 붙여 넣으세요. ○○ 부분은 우리 학교에 맞게 고칩니다.</li>
-        <li><b>붙임</b> 단추로 지침 원본 서식(한글 파일, <b>hwpx</b>)을 내려받아 쓰세요. 2026. 10. 1.부터 업무관리시스템에는 hwp·xls 첨부가 안 되므로 붙임 서식은 hwpx, 엑셀은 xlsx로 드려요. <b>붙임 만들기</b>로 선생님들 예산요구안(엑셀)을 취합하고 예산조정 결과표·회의록·편성 일정표를 만들 수 있어요.</li>
-        <li>할 일 체크 표시와 입력한 학교명은 이 브라우저에만 저장됩니다(서버로 보내지 않음).</li>
+        <li>공립 또는 사립을 고르고, 위쪽에 <b>학교명·학년도</b>(사립은 법인명도)를 적어요. 아래 일정과 공문 문구가 그 값으로 바뀌어요.</li>
+        <li>단계별 카드에서 <b>제목 복사 · 본문 복사</b>를 눌러 업무관리시스템(K-에듀파인) 기안문에 붙여 넣어요. ○○ 부분은 우리 학교에 맞게 고쳐요.</li>
+        <li><b>붙임</b> 단추로 지침 원본 서식(한글 파일, <b>hwpx</b>)을 받아 써요. 2026. 10. 1.부터 업무관리시스템에는 hwp·xls 첨부가 안 되므로 붙임 서식은 hwpx, 엑셀은 xlsx로 드려요. <b>붙임 만들기</b>로 선생님들 예산요구안(엑셀)을 취합하고 예산조정 결과표·회의록·편성 일정표를 만들 수 있어요.</li>
+        <li>할 일 체크 표시와 입력한 학교명은 이 브라우저에만 저장돼요(서버로 보내지 않아요).</li>
       </ol>
     </div>
   </section>
@@ -550,11 +602,11 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       </div>
       <div class="xlbar">
         <b>엑셀로 한 번에 넣기</b>
-        <button type="button" id="xlDown">① 엑셀 양식 내려받기</button>
-        <label class="xlup">② 채운 엑셀 올리기 · 끌어 놓기<input type="file" id="xlUp" accept=".xlsx,.xls" hidden></label>
-        <small>양식의 '입력값' 칸만 채워서 올리면 위 칸이 한꺼번에 채워져요. 파일은 서버로 보내지 않아요.</small>
+        <button type="button" id="xlDown">⬇ 양식 받기</button>
+        <label class="xlup">⬆ 엑셀 올리기<input type="file" id="xlUp" accept=".xlsx,.xls" hidden></label>
+        <small>양식의 '입력값' 칸만 채워 올리면(끌어다 놓아도 돼요) 위 칸이 한꺼번에 채워져요. 파일은 서버로 보내지 않아요.</small>
       </div>
-      <p class="note">비워 두면 ○○로 나옵니다. 학년도를 바꾸면 일정 날짜와 공문 속 연도가 함께 바뀝니다. 입력값은 이 브라우저에만 저장돼요.</p>
+      <p class="note">비워 두면 ○○로 나와요. 학년도를 바꾸면 일정 날짜와 공문 속 연도가 함께 바뀌어요. 입력값은 이 브라우저에만 저장돼요.</p>
     </div>
     <div class="sched">
       <h2>단계별로 언제까지 해야 하나요?</h2>
@@ -571,16 +623,33 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
   <section id="toolbox" hidden>
     <div class="jb-head">
       <h1><small>전북 도구</small>도구함</h1>
-      <p>본예산 편성에 쓰는 전북 기준 도구를 모았어요. 필요한 도구를 눌러 여세요.</p>
+      <p>본예산 편성에 쓰는 도구를 모았어요. 필요한 도구를 눌러 열어요.</p>
     </div>
-    <div class="tb-list">
-      <button class="tb-card" type="button" data-go="jb">
-        <span class="tb-tag">예산</span>
-        <b>전북 예산도구 · 예산안 점검</b>
-        <span>전북교육청 공문의 학교기본운영비·통합교부사업비(구 총액배분사업비) 현황 엑셀을 올리면 배분액과 도서구입비·학생자치경비 등 지침 편성액을 계산해요.</span>
-        <span class="tb-go">열기 →</span>
-      </button>
+    <section aria-labelledby="budget-tools-title">
+      <h2 id="budget-tools-title">예산 편성 도구</h2>
+      <div class="tb-list">
+        <button class="tb-card" type="button" data-go="jb">
+          <b>기준액 계산 (예산안 점검)</b>
+          <span>전북교육청 현황 엑셀로 배분액과 도서구입비·학생자치경비 등 편성액을 계산해요.</span>
+          <span class="tb-go" aria-hidden="true">열기 →</span>
+        </button>
+        <button class="tb-card" type="button" data-go="req">
+          <b>부서 요구안 취합</b>
+          <span>에듀파인 업로드서식으로 부서 요구안 서식을 만들고, 회수한 파일을 하나로 모아요.</span>
+          <span class="tb-go" aria-hidden="true">열기 →</span>
+        </button>
+      </div>
+    </section>
+  </section>
+
+  <!-- 부서 요구안 취합: 전북교행 '예산요구안 취합도구' 사본(tools/, 만들기/취합도구_복사.js) -->
+  <section id="reqtool" class="tb-wrap" hidden>
+    <p class="jb-back"><button type="button" data-go="box">← 도구함</button></p>
+    <div class="jb-head">
+      <h1><small>예산 편성 도구</small>부서 요구안 취합</h1>
+      <p>1단계에서 선생님께 보낼 서식을 만들고, 2단계에서 회수한 파일을 올려 취합본을 받아요. 파일은 이 브라우저 안에서만 읽어요.<br>공립·사립 단계 화면의 <b>붙임 만들기</b>에서 취합하면 예산조정 결과표까지 이어져요.</p>
     </div>
+    <iframe class="tb-frame" id="reqFrame" title="부서 요구안 취합" data-src="tools/부서요구안_취합.html"></iframe>
   </section>
 
   <section id="jbtool" hidden>
@@ -601,7 +670,7 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <p class="jb-hint">시트·열 이름은 해마다 조금 달라도 내용을 보고 어떤 표인지 알아봐요. (.xlsx, .xls)</p>
       <label class="jb-drop" id="jbDrop">
         <input type="file" id="jbFile" accept=".xlsx,.xls" multiple hidden>
-        <span class="big">현황 엑셀 파일을 여기에 끌어다 놓거나 눌러서 고르세요</span>
+        <span class="big">현황 엑셀 파일을 여기에 끌어다 놓거나 눌러서 골라요</span>
         <span class="small">학교기본운영비 현황 · 통합교부사업비(구 총액배분사업비) 학교별 현황 — 여러 개 한 번에</span>
       </label>
       <div class="jb-files" id="jbFiles"></div>
@@ -612,7 +681,7 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <h2><span class="jb-num">02</span>학교 고르기</h2>
       <p class="jb-hint">학교명 일부만 적어도 찾아요. (예: 정주고, 정주고등학교)</p>
       <div class="jb-tools">
-        <input type="search" id="jbSchool" placeholder="학교명을 적으세요" autocomplete="off">
+        <input type="search" id="jbSchool" placeholder="학교명 (예: 정주고)" autocomplete="off">
         <select id="jbYear" aria-label="학년도" hidden></select>
         <span class="jb-note" id="jbCnt"></span>
       </div>
@@ -626,11 +695,11 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <div id="jbStats"></div>
 
       <h3>사업별 편성 점검 <small class="jb-unit">(기준금액: 천원 · 예산 편성액: 원)</small></h3>
-      <p class="jb-hint">예산 편성액 = 기준금액 × 권장비율을 원 단위로 올림한 최소 금액이에요. <b>노란 칸</b>이 기준금액에 들어간 금액이에요. 실제 편성은 이 금액 이상(감염병예방관리는 1% 내외)으로 잡으세요.</p>
+      <p class="jb-hint">예산 편성액 = 기준금액 × 권장비율을 원 단위로 올림한 최소 금액이에요. <b>노란 칸</b>이 기준금액에 들어간 금액이에요. 실제 편성은 이 금액 이상(감염병예방관리는 1% 내외)으로 잡아요.</p>
       <div class="jb-extra">
         <label>특수학급 수 <input type="number" id="jbSpC" min="0" step="1" value="0"></label>
         <label>특수학급 학생 수 <input type="number" id="jbSpS" min="0" step="1" value="0"></label>
-        <span>특수학급이 있으면 적어 주세요 (현황 엑셀에 없는 값)</span>
+        <span>특수학급이 있으면 적어요 (현황 엑셀에 없는 값)</span>
       </div>
       <div class="jb-tblwrap"><table class="jb-tbl jb-chk" id="jbRules"></table></div>
 
@@ -642,15 +711,13 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
         <button type="button" class="jb-btn ghost" id="jbPrint">인쇄 / PDF 저장</button>
         <button type="button" class="jb-btn ghost" id="jbClear">🗑 초기화</button>
       </div>
-      <p class="jb-foot">근거 쪽수: 공립 = 「2027학년도 학교회계 예산편성 및 운영지침」, 사립 = 「2027학년도 사학기관 예산편성 및 운영지침(교비회계)」, 공립 권장사업 = 「통합교부사업비 등 세부사항」. 지침이 바뀌면 쪽수·비율을 다시 확인하세요.</p>
+      <p class="jb-foot">근거 쪽수: 공립 = 「2027학년도 학교회계 예산편성 및 운영지침」, 사립 = 「2027학년도 사학기관 예산편성 및 운영지침(교비회계)」, 공립 권장사업 = 「통합교부사업비 등 세부사항」. 지침이 바뀌면 쪽수·비율을 다시 확인해요.</p>
     </div>
   </section>
 </main>
 
 <footer class="credit">
   <div>제작자: <b>정주고등학교 박지은</b></div>
-  <div>문의: <a href="mailto:ican6363@naver.com">ican6363@naver.com</a></div>
-  <div><a href="https://open.kakao.com/o/g4Tap2Ri" target="_blank" rel="noopener">카카오 오픈채팅 문의 ↗</a></div>
 </footer>
 <div id="maker" hidden>
   <div class="mk-box" role="dialog" aria-modal="true" aria-labelledby="mkTitle">
@@ -701,24 +768,24 @@ var FILES = {
 var VERS = {
 pub: {
   tag: "공립학교", title: "학교회계 본예산 편성", acct: "학교회계",
-  desc: "편성 계획 수립부터 학교운영위원회 심의, 예산 공개까지 7단계입니다.",
+  desc: "편성 계획 수립부터 학교운영위원회 심의, 예산 공개까지 7단계예요.",
   steps: [
   { t:"본예산 편성 계획 수립 및 교직원 사전교육", when:"{P}. 12월 초", who:"행정실",
-    law:"학교장은 지침이 시달되면 교직원에게 학교교육시책 및 예산편성에 필요한 <b>사전교육</b>을 실시합니다. <b>학교회계 규칙 제12조</b>(지침 인용) · 편성 계획과 사전교육은 <b>내부결재</b>로 남깁니다.",
+    law:"학교장은 지침이 시달되면 교직원에게 학교교육시책 및 예산편성에 필요한 <b>사전교육</b>을 실시해요. <b>학교회계 규칙 제12조</b>(지침 인용) · 편성 계획과 사전교육은 <b>내부결재</b>로 남겨요.",
     todo:["편성 일정 확정 (위 '예산 편성 일정 한눈에 보기' 참고)","사전교육 일시·장소 정하기 (대상: 전 교직원 및 학교운영위원)","예산요구서 제출 기한 정하기"],
     docs:[{ kind:"in", label:"편성 계획(내부결재)",
       title:"{Y}학년도 학교회계 본예산 편성 계획",
       body:"1. 관련\n  가. 「초·중등교육법」 제30조의3(학교회계의 운영)\n  나. 전북특별자치도교육청 예산과-[[gno|○○○○]]([[gdate.|{P}. ○○. ○○.]])\n2. {Y}학년도 학교회계 본예산 편성을 위하여 다음과 같이 계획을 수립하고자 합니다.\n  가. 기본 방향\n    1) 학교교육계획과 연계한 사업 중심의 예산 편성\n    2) 학교구성원(학생·학부모·교직원) 의견 수렴 및 반영\n    3) 가용재원 범위 안에서 사업 우선순위에 따른 편성\n    4) 도교육청 교육정책 방향(2027년 9대 역점과제)과 연계한 편성\n    5) 필수 편성 사업 확인: 학교도서관 자료 구입 3.5% 이상, 학생자치 1% 이상(학교기본운영비 중, 통합교부사업비 제외)\n  나. 추진 일정\n    1) 교직원 사전교육: [[edu|{P}. 12. ○.(○)]]\n    2) 학교구성원 의견수렴: [[op.|{P}. 12. ○.]] ~ [[opE.|{P}. 12. 31.]]\n    3) 예산요구서 제출: [[req|{P}. 12. ○○.(○)]]까지\n    4) 예산조정위원회 개최: {Y}. 1월 중(전입금 교부계획 통보 후)\n    5) 예산안 학교운영위원회 제출: {d30}까지\n    6) 학교운영위원회 심의: {d5}까지\n    7) 예산 확정 및 공개: 확정 후 10일 이내\n  다. 교직원 사전교육\n    1) 일시/장소: [[edu|{P}. 12. ○.(○)]] [[eduT|○○:○○]] / [[eduP|○○실]]\n    2) 대상: 전 교직원 및 학교운영위원\n    3) 내용: {Y}학년도 학교회계 예산편성 및 운영지침, 학교기본운영비에 포함된 통합교부사업·목적사업·권장사업, 예산편성 과정 및 집행지침, 예산요구서 작성 방법\n  라. 예산요구서 제출\n    1) 기한: [[req|{P}. 12. ○○.(○)]]까지\n    2) 방법: 부서(담당자)별 세입·세출예산요구서 작성 후 행정실 제출\n\n붙임  1. {Y}학년도 본예산 편성 일정표 1부.\n      2. 세입·세출예산요구서 서식 각 1부.  끝.",
       attach:["pub1","pub2"], make:["sched"] }] },
   { t:"학교구성원 의견수렴", when:"{P}. 12월", who:"행정실",
-    law:"학교장은 예산편성 과정에 학교구성원이 참여하도록 <b>의견을 수렴</b>합니다(누리집·가정통신문 등). 요구사업이 있으면 학교운영위원회 심의 때 설명하고 <b>회의록에 명기</b>하며, 예산 공개 때 반영 사업을 안내합니다. <b>학교회계 규칙 제12조</b>(지침 인용)",
+    law:"학교장은 예산편성 과정에 학교구성원이 참여하도록 <b>의견을 수렴</b>해요(누리집·가정통신문 등). 요구사업이 있으면 학교운영위원회 심의 때 설명하고 <b>회의록에 명기</b>하며, 예산 공개 때 반영 사업을 안내해요. <b>학교회계 규칙 제12조</b>(지침 인용)",
     todo:["가정통신문 발송","학교 누리집 [예산참여]에 의견서 게시","들어온 의견 목록 정리(학운위 설명용)"],
     docs:[{ kind:"in", label:"의견수렴 실시(내부결재)",
       title:"{Y}학년도 학교회계 본예산 편성 의견수렴 실시",
       body:"1. 관련: 전북특별자치도교육청 예산과-[[gno|○○○○]]([[gdate.|{P}. ○○. ○○.]])\n2. {Y}학년도 학교회계 예산편성에 학교구성원의 의견을 반영하기 위하여 다음과 같이 의견수렴을 실시하고자 합니다.\n  가. 기간: [[op.|{P}. 12. ○.]] ~ [[opE.|{P}. 12. 31.]]\n  나. 대상: 학생, 학부모, 교직원, 학교운영위원\n  다. 방법: 가정통신문 발송, 학교 누리집 [예산참여] 게시\n  라. 결과 활용\n    1) 예산조정위원회에서 반영 여부 검토\n    2) 학교운영위원회 예산 심의 시 요구사업 설명 및 회의록 명기\n    3) 예산 공개 시 의견 반영 사업 안내\n\n붙임  가정통신문 1부.  끝.",
       attach:["pubLetter"] }] },
   { t:"예산요구서 제출 안내", when:"{P}. 12월 (사전교육 직후)", who:"전 교직원 → 행정실",
-    law:"교직원은 교육과정 운영과 학교운영에 필요한 경비를 적은 <b>세입·세출예산요구서</b>를 개인별 또는 부서별로 제출합니다. [서식1]·[서식2]",
+    law:"교직원은 교육과정 운영과 학교운영에 필요한 경비를 적은 <b>세입·세출예산요구서</b>를 개인별 또는 부서별로 제출해요. [서식1]·[서식2]",
     todo:["교내 메신저로 서식과 기한 안내","제출 현황 확인·독려"],
     docs:[{ kind:"memo", label:"교내 메신저 안내문",
       title:"[행정실] {Y}학년도 예산요구서 제출 안내 ([[req.|{P}. 12. ○○.]]까지)",
@@ -726,7 +793,7 @@ pub: {
       attach:["pub1","pub2"], make:["reqForm","req"] }] },
   { t:"전입금 교부계획 확인 및 예산조정위원회", when:"교부계획 통보 {d50}까지 → {Y}. 1월 중 조정", who:"학교장(조정위원회)",
     must:true,
-    law:"관할청은 회계연도 개시 <b>50일 전까지</b> 연간 전입금 총규모와 분기별 교부계획을 통보합니다(<b>학교회계 규칙 제11조</b>, 지침 인용). 학교장은 자체세입을 포함한 세입예산을 확정하고 <b>조정위원회(교직원회의 또는 부장회의)</b>에서 예산을 조정해 예산안을 확정합니다. <b>※ 내부결재 필수</b>",
+    law:"관할청은 회계연도 개시 <b>50일 전까지</b> 연간 전입금 총규모와 분기별 교부계획을 통보해요(<b>학교회계 규칙 제11조</b>, 지침 인용). 학교장은 자체세입을 포함한 세입예산을 확정하고 <b>조정위원회(교직원회의 또는 부장회의)</b>에서 예산을 조정해 예산안을 확정해요. <b>※ 내부결재 필수</b>",
     todo:["학교기본운영비·통합교부사업비·목적사업비 교부계획 공문 확인","필수 편성 비율 확인(도서관 자료 3.5%·학생자치 1% 이상)","부서 요구액 합계와 가용재원 비교표 만들기","조정위원회 개최·회의록 작성","결과 내부결재"],
     docs:[{ kind:"in", label:"조정위원회 결과(내부결재 필수)",
       title:"{Y}학년도 학교회계 예산조정위원회 개최 결과 보고",
@@ -734,22 +801,22 @@ pub: {
       attach:[], make:["adj","minutes","req"] }] },
   { t:"예산안 학교운영위원회 제출", when:"{d30}까지 (개시 30일 전)", who:"학교장",
     must:true,
-    law:"학교의 장은 세입세출예산안을 편성하여 <b>회계연도가 시작되기 30일 전까지</b> 학교운영위원회에 제출해야 합니다. <b>「초·중등교육법」 제30조의3제2항</b> · 위원장은 심의 회의 <b>7일 전까지</b> 위원에게 예산안을 통지합니다(학교회계 규칙 제14조, 지침 인용).",
-    todo:["예산총칙·세입세출예산서·세부사업설명서 출력","학교운영위원회 안건 제출(내부결재)","회의 7일 전 위원 통지 확인"],
+    law:"학교의 장은 세입세출예산안을 편성하여 <b>회계연도가 시작되기 30일 전까지</b> 학교운영위원회에 제출해야 해요. <b>「초·중등교육법」 제30조의3제2항</b> · 위원장은 심의 회의 <b>7일 전까지</b> 위원에게 예산안을 통지해요(학교회계 규칙 제14조, 지침 인용).",
+    todo:["예산총칙·세입세출예산서·세부사업설명서 인쇄","학교운영위원회 안건 제출(내부결재)","회의 7일 전 위원 통지 확인"],
     docs:[{ kind:"in", label:"학운위 심의 요청(내부결재)",
       title:"{Y}학년도 학교회계 세입·세출예산안 학교운영위원회 심의 요청",
       body:"1. 관련: 「초·중등교육법」 제30조의3(학교회계의 운영)\n2. {Y}학년도 학교회계 세입·세출예산안을 붙임과 같이 편성하여 학교운영위원회에 심의를 요청하고자 합니다.\n  가. 예산 규모: 세입·세출 각각 ○○○,○○○,○○○원\n  나. 제출 기한: {d30}까지(회계연도 개시 30일 전)\n  다. 심의 일정(안): 예·결산소위원회 [[sub|{Y}. 2. ○.(○)]], 학교운영위원회 [[com|{Y}. 2. ○○.(○)]]\n  라. 위원 통지: 회의 개최 7일 전까지 예산안 송부\n  마. 학교구성원 의견수렴 결과: 요구사업 ○건(반영 ○건, 미반영 ○건) — 심의 시 설명\n\n붙임  1. {Y}학년도 학교회계 예산총칙 1부.\n      2. {Y}학년도 학교회계 세입·세출예산서 1부.\n      3. 세부사업설명서 1부.  끝.",
-      attach:[], self:"예산총칙·예산서: 에듀파인에서 다운로드" }] },
+      attach:[], self:"예산총칙·예산서: 에듀파인에서 받기" }] },
   { t:"예·결산소위원회 심사 및 학교운영위원회 심의", when:"{d5}까지 (개시 5일 전)", who:"학교운영위원회",
     must:true,
-    law:"학교운영위원회는 예산안을 <b>회계연도가 시작되기 5일 전까지</b> 심의합니다. <b>「초·중등교육법」 제30조의3제3항</b> · 심의 효율화를 위해 <b>예·결산소위원회</b>를 구성합니다(학생 수 100명 미만 학교는 생략 가능, 「전북특별자치도 도립학교 운영위원회 설치·운영에 관한 조례」 제16조, 지침 인용). 학교장은 제안 설명을 하고, 학운위는 학교장 동의 없이 세출예산 각 목을 증액하거나 새 목을 둘 수 없습니다(학교회계 규칙 제14조, 지침 인용).",
+    law:"학교운영위원회는 예산안을 <b>회계연도가 시작되기 5일 전까지</b> 심의해요. <b>「초·중등교육법」 제30조의3제3항</b> · 심의 효율화를 위해 <b>예·결산소위원회</b>를 구성해요(학생 수 100명 미만 학교는 생략 가능, 「전북특별자치도 도립학교 운영위원회 설치·운영에 관한 조례」 제16조, 지침 인용). 학교장은 제안 설명을 하고, 학운위는 학교장 동의 없이 세출예산 각 목을 증액하거나 새 목을 둘 수 없어요(학교회계 규칙 제14조, 지침 인용).",
     todo:["예·결산소위원회 심사(심사보고서 작성)","학교운영위원회 본회의 — 학교장 제안 설명","학교구성원 요구사업 설명 → 회의록에 명기","심의 결과 받기"],
     docs:[{ kind:"in", label:"심의 결과 보고 및 예산 확정(내부결재)",
       title:"{Y}학년도 학교회계 본예산 학교운영위원회 심의 결과 보고 및 예산 확정",
       body:"1. 관련: 「초·중등교육법」 제30조의3(학교회계의 운영)\n2. {Y}학년도 학교회계 세입·세출예산안에 대한 학교운영위원회 심의 결과를 다음과 같이 보고하고, 예산을 확정하고자 합니다.\n  가. 예·결산소위원회 심사: [[sub|{Y}. 2. ○.(○)]], 심사 결과 ○○\n  나. 학교운영위원회 심의: 제[[comNo|○○]]회 학교운영위원회([[com|{Y}. 2. ○○.(○)]])\n  다. 심의 결과: 원안 의결(또는 수정 의결 — 수정 내용: ○○○)\n  라. 확정 예산: 세입·세출 각각 ○○○,○○○,○○○원\n  마. 학교구성원 요구사업 설명 및 회의록 명기 여부: 명기함\n\n붙임  1. 예·결산소위원회 심사보고서 1부.\n      2. 학교운영위원회 회의록(사본) 1부.\n      3. {Y}학년도 학교회계 세입·세출예산서 1부.  끝.",
       attach:["pub19","pub18"] }] },
   { t:"예산 확정 및 공개", when:"{dEnd}까지 확정 → 확정 후 10일 이내 공개", who:"학교장",
-    law:"학교장은 학교회계 세입·세출예산을 확정하고, <b>확정 후 10일 이내</b>에 공개합니다. 2027학년도부터는 K-에듀파인에서 예산을 확정하면 <b>도교육청 누리집(정보공개통합홈페이지 &gt; 재정정보공개)에 자동공개</b>되고, 가정통신문 등으로 알립니다. 교육청 예산서 제출은 생략돼요(지침 예산편성 절차·재정운영의 공개). 예산 공개 때 <b>학교구성원 의견 반영 사업</b>을 안내합니다. 개시 전까지 확정되지 않으면 인건비 등은 전년도 예산에 준하여 집행할 수 있습니다(「초·중등교육법」 제30조의3제4항).",
+    law:"학교장은 학교회계 세입·세출예산을 확정하고, <b>확정 후 10일 이내</b>에 공개해요. 2027학년도부터는 K-에듀파인에서 예산을 확정하면 <b>도교육청 누리집(정보공개통합홈페이지 &gt; 재정정보공개)에 자동공개</b>되고, 가정통신문 등으로 알려요. 교육청 예산서 제출은 생략돼요(지침 예산편성 절차·재정운영의 공개). 예산 공개 때 <b>학교구성원 의견 반영 사업</b>을 안내해요. 개시 전까지 확정되지 않으면 인건비 등은 전년도 예산에 준하여 집행할 수 있어요(「초·중등교육법」 제30조의3제4항).",
     todo:["K-에듀파인 예산 확정 처리","도교육청 누리집(재정정보공개) 자동공개 확인","의견 반영 사업 안내(가정통신문·학교 누리집)"],
     docs:[{ kind:"in", label:"예산 공개(내부결재)",
       title:"{Y}학년도 학교회계 본예산 공개",
@@ -759,24 +826,24 @@ pub: {
 },
 pri: {
   tag: "사립학교", title: "교비회계 본예산 편성", acct: "교비회계",
-  desc: "편성 계획 수립부터 학교운영위원회 심의, 이사회 의결, 관할청 보고·공시까지 8단계입니다.",
+  desc: "편성 계획 수립부터 학교운영위원회 심의, 이사회 의결, 관할청 보고·공시까지 8단계예요.",
   steps: [
   { t:"본예산 편성 계획 수립 및 사전교육", when:"{P}. 12월 초", who:"행정실",
-    law:"학교장은 예산편성 전에 교직원에게 연간 학교운영시책 및 예산편성에 필요한 <b>사전교육</b>을 실시합니다. 2027학년도 지침: 시기 {P}. 12월, 대상 <b>전체 교직원 및 학교운영위원</b>, 연수는 실질적으로 실시(지침 89쪽) · [서식36] 확인사항에도 같은 대상이 있어요.",
+    law:"학교장은 예산편성 전에 교직원에게 연간 학교운영시책 및 예산편성에 필요한 <b>사전교육</b>을 실시해요. 2027학년도 지침: 시기 {P}. 12월, 대상 <b>전체 교직원 및 학교운영위원</b>, 연수는 실질적으로 실시(지침 89쪽) · [서식36] 확인사항에도 같은 대상이 있어요.",
     todo:["편성 일정 확정 (위 '예산 편성 일정 한눈에 보기' 참고)","교직원·학교운영위원 사전교육 일정 정하기 (대상: 전체 교직원 및 학교운영위원)","예산요구서 제출 기한 정하기"],
     docs:[{ kind:"in", label:"편성 계획(내부결재)",
       title:"{Y}학년도 교비회계 본예산 편성 계획",
       body:"1. 관련\n  가. 「사학기관 재무·회계 규칙」\n  나. 전북특별자치도교육청 예산과-[[gno|○○○○]]([[gdate.|{P}. ○○. ○○.]])\n2. {Y}학년도 교비회계 본예산 편성을 위하여 다음과 같이 계획을 수립하고자 합니다.\n  가. 기본 방향\n    1) 학교교육계획과 연계한 사업 중심의 예산 편성\n    2) 학교구성원(학생·학부모·교직원) 의견 수렴 및 반영\n    3) 가용재원 범위 안에서 사업 우선순위에 따른 편성\n    4) 도교육청 교육정책 방향(2027년 9대 역점과제)과 연계한 편성\n    5) 필수 편성 사업 확인: 학교도서관 자료 구입 3.5% 이상, 학생자치 1% 이상(학교기본운영비 중, 통합교부사업비 제외), 교사회·직원회·학부모회 등 자치기구 예산\n  나. 추진 일정\n    1) 교직원·학교운영위원 사전교육: [[edu|{P}. 12. ○.(○)]]\n    2) 학교구성원 의견수렴: [[op.|{P}. 12. ○.]] ~ [[opE.|{P}. 12. 31.]]\n    3) 예산요구서 제출: [[req|{P}. 12. ○○.(○)]]까지\n    4) 예산조정위원회 개최: {Y}. 1월 중\n    5) 학교운영위원회 심의: [[com|{Y}. 2. ○○.(○)]]\n    6) 법인 이사장에게 예산안 제출 및 이사회 의결: 회계연도 개시 전\n    7) 관할청 보고 및 누리집 공시: {d5}까지(개시 5일 전), 도교육청 누리집(재정정보공개) 자동공개\n  다. 사전교육\n    1) 일시/장소: [[edu|{P}. 12. ○.(○)]] [[eduT|○○:○○]] / [[eduP|○○실]]\n    2) 대상: 전 교직원 및 학교운영위원\n    3) 내용: {Y}학년도 사학기관 예산편성 및 운영지침, 학교기본운영비에 포함된 통합교부사업·목적사업·권장사업, 교비회계 예산편성 과정 및 집행지침, 예산요구서 작성 방법\n  라. 예산요구서 제출: [[req|{P}. 12. ○○.(○)]]까지, 부서(담당자)별 작성 후 행정실 제출\n\n붙임  1. {Y}학년도 본예산 편성 일정표 1부.\n      2. 세입·세출예산요구서 서식 1부.  끝.",
       attach:["pri1"], make:["sched"] }] },
   { t:"학교구성원 의견수렴", when:"{P}. 12월", who:"행정실",
-    law:"학교장은 예산편성 과정에 학교구성원이 참여하도록 <b>의견을 수렴</b>합니다(누리집·가정통신문 등). 요구사업이 있으면 학교운영위원회 심의 때 설명하고 <b>회의록에 명기</b>합니다. 학교운영지원비 등 예산편성에는 학부모 의견을 들어야 합니다(<b>「사학기관 재무·회계 규칙」 제16조</b>, 지침 인용). [서식36]: 누리집 <b>예산참여 코너</b> 운영 여부 확인.",
+    law:"학교장은 예산편성 과정에 학교구성원이 참여하도록 <b>의견을 수렴</b>해요(누리집·가정통신문 등). 요구사업이 있으면 학교운영위원회 심의 때 설명하고 <b>회의록에 명기</b>해요. 학교운영지원비 등 예산편성에는 학부모 의견을 들어야 해요(<b>「사학기관 재무·회계 규칙」 제16조</b>, 지침 인용). [서식36]: 누리집 <b>예산참여 코너</b> 운영 여부 확인.",
     todo:["가정통신문 발송","누리집 [예산참여] 코너에 의견서 게시","들어온 의견 목록 정리(학운위·이사회 설명용)"],
     docs:[{ kind:"in", label:"의견수렴 실시(내부결재)",
       title:"{Y}학년도 교비회계 본예산 편성 의견수렴 실시",
       body:"1. 관련: 전북특별자치도교육청 예산과-[[gno|○○○○]]([[gdate.|{P}. ○○. ○○.]])\n2. {Y}학년도 교비회계 예산편성에 학교구성원의 의견을 반영하기 위하여 다음과 같이 의견수렴을 실시하고자 합니다.\n  가. 기간: [[op.|{P}. 12. ○.]] ~ [[opE.|{P}. 12. 31.]]\n  나. 대상: 학생, 학부모, 교직원, 학교운영위원\n  다. 방법: 가정통신문 발송, 학교 누리집 [예산참여] 게시\n  라. 결과 활용\n    1) 예산조정위원회에서 반영 여부 검토\n    2) 학교운영위원회·이사회 심의 시 요구사업 설명 및 회의록 명기\n    3) 예산 공시 시 의견 반영 사업 안내\n\n붙임  가정통신문 1부.  끝.",
       attach:["priLetter"] }] },
   { t:"예산요구서 제출 안내", when:"{P}. 12월 (사전교육 직후)", who:"전 교직원 → 행정실",
-    law:"교직원으로 하여금 교육과정 및 학교운영에 필요한 경비를 적은 <b>예산요구서</b>를 사업담당자별로 제출하게 합니다(지침 예산편성 절차). [서식1]",
+    law:"교직원으로 하여금 교육과정 및 학교운영에 필요한 경비를 적은 <b>예산요구서</b>를 사업담당자별로 제출하게 해요(지침 예산편성 절차). [서식1]",
     todo:["교내 메신저로 서식과 기한 안내","제출 현황 확인·독려"],
     docs:[{ kind:"memo", label:"교내 메신저 안내문",
       title:"[행정실] {Y}학년도 예산요구서 제출 안내 ([[req.|{P}. 12. ○○.]]까지)",
@@ -784,22 +851,22 @@ pri: {
       attach:["pri1"], make:["reqForm","req"] }] },
   { t:"전입금 교부계획 확인 및 예산조정위원회", when:"교부계획 통보 {d50}까지 → {Y}. 1월 중 조정", who:"학교장(조정위원회)",
     must:true,
-    law:"교육청 전입금(재정결함보조금·통합교부사업비·목적사업비) 교부계획이 통보되면(목적사업비는 회계연도 개시 <b>50일 전까지</b> 통보 — 지침 행정사항) 자체세입을 포함한 세입예산을 확정하고, 가용재원 안에서 <b>조정위원회(교직원회의 또는 부장회의)</b>로 예산을 조정해 예산안을 확정합니다(지침 교비회계 예산과정). 법인 전출금과 교비회계 전입금이 일치하는지도 확인합니다. <b>※ 내부결재 필수</b>",
+    law:"교육청 전입금(재정결함보조금·통합교부사업비·목적사업비) 교부계획이 통보되면(목적사업비는 회계연도 개시 <b>50일 전까지</b> 통보 — 지침 행정사항) 자체세입을 포함한 세입예산을 확정하고, 가용재원 안에서 <b>조정위원회(교직원회의 또는 부장회의)</b>로 예산을 조정해 예산안을 확정해요(지침 교비회계 예산과정). 법인 전출금과 교비회계 전입금이 일치하는지도 확인해요. <b>※ 내부결재 필수</b>",
     todo:["재정결함보조금·통합교부사업비·목적사업비 교부계획 확인","법인 전출금(법정부담금·법인전입금)과 교비회계 전입금 금액 맞추기","필수 편성 비율 확인(도서관 자료 3.5%·학생자치 1% 이상, 자치기구 예산)","부서 요구액 합계와 가용재원 비교표 만들기","조정위원회 개최·회의록 작성","결과 내부결재"],
     docs:[{ kind:"in", label:"조정위원회 결과(내부결재 필수)",
       title:"{Y}학년도 교비회계 예산조정위원회 개최 결과 보고",
       body:"1. 관련: 전북특별자치도교육청 예산과-[[ano|○○○○]]([[alloc.|{Y}. ○○. ○○.]]) ({Y}학년도 교비회계 전입금 교부계획 통보)\n2. {Y}학년도 교비회계 세입·세출예산안 확정을 위한 예산조정위원회 결과를 다음과 같이 보고합니다.\n  가. 일시/장소: [[adj|{Y}. 1. ○○.(○)]] [[adjT|○○:○○]] / [[adjP|○○실]]\n  나. 참석: 교감, 부장교사, 행정실장 등 ○명\n  다. 세입 규모: 총 ○○○,○○○천원\n    1) 지방교육행정기관 이전수입(재정결함보조금·목적사업비보조금 등) ○○○,○○○천원\n    2) 사학법인 이전수입(법인법정부담금·법인이전수입) ○○,○○○천원\n    3) 사용자부담수입(수익자부담수입) ○○,○○○천원\n    4) 기타(전년도이월금 등) ○,○○○천원\n  라. 조정 결과: 부서 요구액 [[_req|○○○,○○○]]천원 → 조정액 [[_adj|○○○,○○○]]천원\n  마. 주요 조정 내용\n[[_adjList|    1) ○○○ 사업: ○,○○○천원 → ○,○○○천원(사유: ○○○)]]\n    [[_adjNext|2]]) 학교구성원 의견 반영 사업: ○○○\n\n붙임  1. 예산조정 결과표 1부.\n      2. 예산조정위원회 회의록 1부.  끝.",
       attach:[], make:["adj","minutes","req"] }] },
   { t:"학교운영위원회 심의", when:"{Y}. 2월 (이사회 제출 전)", who:"학교장 → 학교운영위원회",
-    law:"학교장은 교비회계 예산안을 <b>학교운영위원회의 심의</b>를 거쳐 법인 이사장에게 제출합니다. <b>「초·중등교육법」 제32조제1항제2호</b>(학교의 예산안과 결산 — 사립학교도 심의) · 요구사업이 있으면 설명하고 회의록에 명기합니다.",
+    law:"학교장은 교비회계 예산안을 <b>학교운영위원회의 심의</b>를 거쳐 법인 이사장에게 제출해요. <b>「초·중등교육법」 제32조제1항제2호</b>(학교의 예산안과 결산 — 사립학교도 심의) · 요구사업이 있으면 설명하고 회의록에 명기해요.",
     todo:["예산총칙·세입세출예산서 준비","학교운영위원회 안건 제출(내부결재)","요구사업 설명 → 회의록 명기","회의록 사본 확보(관할청 보고 때 첨부)"],
     docs:[{ kind:"in", label:"학운위 심의 요청(내부결재)",
       title:"{Y}학년도 교비회계 세입·세출예산안 학교운영위원회 심의 요청",
       body:"1. 관련: 「초·중등교육법」 제32조(기능)\n2. {Y}학년도 교비회계 세입·세출예산안을 붙임과 같이 편성하여 학교운영위원회에 심의를 요청하고자 합니다.\n  가. 예산 규모: 세입·세출 각각 ○○○,○○○,○○○원\n  나. 심의 일정(안): 제[[comNo|○○]]회 학교운영위원회 [[com|{Y}. 2. ○○.(○)]]\n  다. 학교구성원 의견수렴 결과: 요구사업 ○건(반영 ○건, 미반영 ○건) — 심의 시 설명\n  라. 심의 후 조치: 법인 이사장에게 예산안 제출(회계연도 개시 전)\n\n붙임  1. {Y}학년도 교비회계 예산총칙 1부.\n      2. {Y}학년도 교비회계 세입·세출예산서 1부.  끝.",
-      attach:[], self:"예산총칙·예산서: 에듀파인에서 다운로드" }] },
+      attach:[], self:"예산총칙·예산서: 에듀파인에서 받기" }] },
   { t:"예산안 법인 이사장 제출", when:"회계연도 개시 전 — 관할청 보고({d5}) 전에 마치기", who:"학교장 → 이사장",
     must:true,
-    law:"학교에 속하는 회계의 예산은 학교의 장이 편성하여 <b>매 회계연도 개시 전에</b> 법인 이사장에게 제출해야 합니다. <b>「사학기관 재무·회계 규칙」 제16조제2항</b>(지침·부록 수록 본문, 2025. 4. 18. 개정 — 종전 '개시 1월 전까지')",
+    law:"학교에 속하는 회계의 예산은 학교의 장이 편성하여 <b>매 회계연도 개시 전에</b> 법인 이사장에게 제출해야 해요. <b>「사학기관 재무·회계 규칙」 제16조제2항</b>(지침·부록 수록 본문, 2025. 4. 18. 개정 — 종전 '개시 1월 전까지')",
     todo:["학운위 심의 결과 반영","예산안·학운위 회의록 사본을 법인에 제출(시행문)"],
     docs:[{ kind:"out", label:"법인 제출 시행문",
       title:"{Y}학년도 교비회계 세입·세출예산안 제출",
@@ -807,7 +874,7 @@ pri: {
       attach:[] }] },
   { t:"이사회 의결 결과 접수 및 예산 확정", when:"회계연도 개시 전 — 관할청 보고({d5}) 전에 마치기", who:"이사장 → 학교장",
     must:true,
-    law:"이사장은 제출받은 예산안을 <b>매 회계연도 개시 전에</b> 이사회 의결을 받아 학교의 장에게 송부해야 합니다. <b>「사학기관 재무·회계 규칙」 제16조제3항</b>(지침·부록 수록 본문) · [서식36]: 이사회 심의 결과를 통보받았는지 확인.",
+    law:"이사장은 제출받은 예산안을 <b>매 회계연도 개시 전에</b> 이사회 의결을 받아 학교의 장에게 송부해야 해요. <b>「사학기관 재무·회계 규칙」 제16조제3항</b>(지침·부록 수록 본문) · [서식36]: 이사회 심의 결과를 통보받았는지 확인.",
     todo:["이사회 의결 결과 공문 접수","K-에듀파인 예산 확정 처리","이사회 회의록 사본 확보(관할청 보고 때 첨부)"],
     docs:[{ kind:"in", label:"예산 확정(내부결재)",
       title:"{Y}학년도 교비회계 본예산 이사회 의결 결과 보고 및 예산 확정",
@@ -815,8 +882,8 @@ pri: {
       attach:[] }] },
   { t:"관할청 보고 및 누리집 공시", when:"{d5}까지 (개시 5일 전)", who:"이사장(학교 작성)",
     must:true,
-    law:"학교법인은 교비회계 예산서를 <b>매 회계연도 개시 5일 이전</b>에 관계 부속서류를 첨부하여 관할청에 보고하고, 해당 학교 누리집에 <b>1년간 공개</b>합니다. <b>「사립학교법 시행령」 제14조제1항·제4항</b>(지침·부록 수록 본문) · 2027학년도부터 교비회계 예·결산은 <b>도교육청 누리집(정보공개통합홈페이지 &gt; 재정정보공개)에 자동공개</b>돼요(지침 19·90쪽). · 예산서 제출 때 [서식2~12]에 학교운영위원회 회의록(사본)·이사회 회의록(사본)을 첨부합니다(지침). 기한 안에 못 내면 사유를 지체 없이 보고합니다.",
-    todo:["예산서(서식2~12) 출력·확인","학운위·이사회 회의록 사본 첨부","교육청에 보고(시행문)","누리집 예산 공시(의견 반영 사업 포함, 1년간)","도교육청 누리집(재정정보공개) 자동공개 확인","[서식36] 확인사항 점검"],
+    law:"학교법인은 교비회계 예산서를 <b>매 회계연도 개시 5일 이전</b>에 관계 부속서류를 첨부하여 관할청에 보고하고, 해당 학교 누리집에 <b>1년간 공개</b>해요. <b>「사립학교법 시행령」 제14조제1항·제4항</b>(지침·부록 수록 본문) · 2027학년도부터 교비회계 예·결산은 <b>도교육청 누리집(정보공개통합홈페이지 &gt; 재정정보공개)에 자동공개</b>돼요(지침 19·90쪽). · 예산서 제출 때 [서식2~12]에 학교운영위원회 회의록(사본)·이사회 회의록(사본)을 첨부해요(지침). 기한 안에 못 내면 사유를 지체 없이 보고해요.",
+    todo:["예산서(서식2~12) 인쇄·확인","학운위·이사회 회의록 사본 첨부","교육청에 보고(시행문)","누리집 예산 공시(의견 반영 사업 포함, 1년간)","도교육청 누리집(재정정보공개) 자동공개 확인","[서식36] 확인사항 점검"],
     docs:[{ kind:"out", label:"관할청 보고 시행문",
       title:"{Y}학년도 교비회계 본예산서 보고",
       body:"수신  전북특별자치도교육감(참조: 예산과장)\n\n1. 관련: 「사립학교법 시행령」 제14조(예산과 결산의 보고 및 공시)\n2. {Y}학년도 {S} 교비회계 본예산서를 붙임과 같이 보고합니다.\n  가. 예산 규모: 세입·세출 각각 ○○○,○○○,○○○원\n  나. 학교운영위원회 심의: [[com.|{Y}. 2. ○○.]]\n  다. 이사회 의결: [[brd.|{Y}. 2. ○○.]]\n  라. 누리집 공시: [[pubd.|{Y}. 2. ○○.]](1년간 게재), 도교육청 누리집(재정정보공개) 자동공개\n\n붙임  1. {Y}학년도 교비회계 세입·세출예산서(서식2~12) 1부.\n      2. 학교운영위원회 회의록(사본) 1부.\n      3. 이사회 회의록(사본) 1부.  끝.",
@@ -928,9 +995,23 @@ function render(){
 function show(ver){
   /* 전북 예산도구(세 번째 카드)는 별도 화면 — 2026-12-01 */
   var jb = ver === "jb", box = ver === "box", jbBox = document.getElementById("jbtool"), tbBox = document.getElementById("toolbox");
+  var SUB = { req: ["reqtool", "부서 요구안 취합"] };
+  Object.keys(SUB).forEach(function(k){ var el = document.getElementById(SUB[k][0]); if (el) el.hidden = ver !== k; });
   if (jbBox) jbBox.hidden = !jb;
   if (tbBox) tbBox.hidden = !box;
   document.body.classList.toggle("jb-on", jb);
+  if (SUB[ver]){
+    if (ver === "req"){ var fr = document.getElementById("reqFrame"); if (fr && !fr.getAttribute("src")) fr.setAttribute("src", fr.dataset.src); }
+    state.ver = null;
+    document.getElementById("home").hidden = true;
+    document.getElementById("view").hidden = true;
+    document.getElementById("switchBtn").hidden = false;
+    document.getElementById("verName").textContent = SUB[ver][1];
+    document.title = SUB[ver][1] + " · 교행e의 본예산 길라잡이";
+    try{ history.replaceState(null, "", "#" + ver); }catch(e){}
+    window.scrollTo(0, 0);
+    return;
+  }
   if (box){
     state.ver = null;
     document.getElementById("home").hidden = true;
@@ -1005,8 +1086,8 @@ document.addEventListener("click", function(e){
     copyText(text).then(function(){
       c.classList.add("done"); var o = c.textContent; c.textContent = "복사됨 ✓";
       setTimeout(function(){ c.classList.remove("done"); c.textContent = o; }, 1300);
-      toast((c.dataset.copy === "title" ? "제목" : "본문") + "을 복사했어요. 기안문에 붙여 넣으세요.");
-    }, function(){ toast("복사가 안 되면 글자를 직접 끌어서 복사하세요."); });
+      toast((c.dataset.copy === "title" ? "제목" : "본문") + "을 복사했어요. 기안문에 붙여 넣어요.");
+    }, function(){ toast("복사가 안 되면 글자를 직접 끌어서 복사해요."); });
   }
 });
 document.addEventListener("change", function(e){
@@ -1014,7 +1095,7 @@ document.addEventListener("change", function(e){
   if (k) save(k, e.target.checked ? "1" : "");
 });
 
-/* ---------- 엑셀 양식 내려받기·올리기 (SheetJS, 누를 때만 불러옴) ---------- */
+/* ---------- 엑셀 양식 받기·올리기 (SheetJS, 누를 때만 불러옴) ---------- */
 var XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
 function needXLSX(){
   if (window.XLSX) return Promise.resolve(window.XLSX);
@@ -1053,7 +1134,7 @@ document.getElementById("xlDown").addEventListener("click", function(){
     X.utils.book_append_sheet(wb, ws, "설정");
     var tag = state.ver === "pri" ? "사립" : "공립";
     X.writeFile(wb, "본예산_설정양식_" + tag + ".xlsx");
-    toast("엑셀 양식을 내려받았어요. '입력값' 칸을 채워서 올려 주세요.");
+    toast("양식을 받았어요. '입력값' 칸을 채워 올려 주세요.");
   }, function(){ toast("인터넷 연결이 필요해요. 연결 후 다시 눌러 주세요."); });
 });
 function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -1098,8 +1179,8 @@ document.getElementById("xlUp").addEventListener("change", function(e){
           save("budget-" + f[0], val); n++;
         });
         syncInputs(); render();
-        toast(n ? "엑셀에서 " + n + "칸을 불러왔어요." : "불러온 칸이 없어요. 내려받은 양식을 써 주세요.");
-      }catch(err){ toast("엑셀 파일을 읽지 못했어요. 내려받은 양식을 써 주세요."); }
+        toast(n ? "엑셀에서 " + n + "칸을 불러왔어요." : "불러온 칸이 없어요. 받은 양식을 써 주세요.");
+      }catch(err){ toast("엑셀 파일을 읽지 못했어요. 받은 양식을 써 주세요."); }
     };
     rd.readAsArrayBuffer(file);
   }, function(){ toast("인터넷 연결이 필요해요. 연결 후 다시 올려 주세요."); });
@@ -1191,7 +1272,7 @@ function mkSched(){
 }
 function mkAdj(){
   var rows = adjRows(), s = adjSum(rows);
-  var edit = (rows.length ? '' : '<p class="mk-empty">먼저 <button type="button" class="mk-b" data-make="req">예산요구서 취합</button>을 하거나, 아래 [줄 추가]로 직접 넣으세요.</p>') +
+  var edit = (rows.length ? '' : '<p class="mk-empty">먼저 <button type="button" class="mk-b" data-make="req">예산요구서 취합</button>을 하거나, 아래 [줄 추가]로 직접 넣어요.</p>') +
     '<table class="mk-grid"><tr><th>부서</th><th>세부사업</th><th>요구액(원)</th><th>조정액(원)</th><th>조정 사유</th><th></th></tr>' + rows.map(function(r, i){
       var ro = r.manual ? "" : " readonly";
       return '<tr data-i="' + i + '"><td><input data-f="dept" value="' + esc(r.dept) + '"' + ro + '></td><td><input data-f="biz" value="' + esc(r.biz) + '"' + ro + '></td><td><input data-f="req" class="r" value="' + won(num(r.req)) + '"' + ro + '></td><td><input data-f="adj" class="r" value="' + won(num(r.adj)) + '"></td><td><input data-f="why" value="' + esc(r.why || "") + '" placeholder="줄였을 때 이유"></td><td>' + (r.manual ? '<button type="button" class="mk-x" data-mk-rm="' + i + '">빼기</button>' : '') + '</td></tr>';
@@ -1445,7 +1526,7 @@ function makeForm(blank){
   needExcelJS().then(function(EJ){
     var title = (document.getElementById("mkReqTitle") || {}).value || fill("{Y}학년도 본예산 예산요구안");
     var safe = title.replace(/[\\\/:*?"<>|]/g, " ").replace(/\s+/g, " ").trim();
-    return buildForm(EJ, rows, title).xlsx.writeBuffer().then(function(buf){ saveBuf(buf, safe + ".xlsx"); toast("배포용 서식을 내려받았어요. 메신저로 선생님들께 보내 주세요."); });
+    return buildForm(EJ, rows, title).xlsx.writeBuffer().then(function(buf){ saveBuf(buf, safe + ".xlsx"); toast("배포용 서식을 받았어요. 메신저로 선생님들께 보내 주세요."); });
   }).catch(function(){ toast("엑셀 만들기 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); });
 }
 /* 2단계: 회수한 파일 취합 */
@@ -1491,19 +1572,20 @@ function sgn(n){ return (n >= 0 ? "+" : "") + won(n); }
 var reqView = "dept";
 function mkReq(){
   var store = reqStore(), rows = reqAll(), tabs = "";
-  var edit = '<div class="mk-sec"><h4>1단계 · 선생님께 보낼 서식 만들기</h4>' +
+  var edit = '<p class="mk-help">도구함 <b>예산 편성 도구 → 부서 요구안 취합</b>과 같은 방식이에요. 여기서 취합하면 결과가 예산조정 결과표·조정위원회 문안에 바로 이어져요.</p>' +
+    '<div class="mk-sec"><h4>1단계 · 선생님께 보낼 서식 만들기</h4>' +
     '<p class="mk-help">에듀파인 <b>예산편성 → 세출예산관리 → 본예산 업로드서식 다운</b> 파일을 올리면, 선생님은 노란 칸(부서·담당자·산출내역·산출식)만 채우면 되는 서식이 만들어져요. 요구금액·증감은 수식으로 자동 계산되고 매크로가 없어 보안 경고가 뜨지 않아요.</p>' +
-    '<label class="mk-drop"><b>에듀파인 기초자료</b>를 여기에 끌어 놓거나 눌러서 선택<small>본예산 업로드서식 (.xls, .xlsx)</small><input type="file" id="mkMasterUp" accept=".xlsx,.xls" hidden></label><p><button type="button" class="mk-b" data-req-blank>사업 목록 없이 빈 서식</button></p>' +
+    '<label class="mk-drop"><b>에듀파인 기초자료</b>를 끌어다 놓거나 눌러서 골라요<small>본예산 업로드서식 (.xls, .xlsx)</small><input type="file" id="mkMasterUp" accept=".xlsx,.xls" hidden></label><p><button type="button" class="mk-b" data-req-blank>사업 목록 없이 빈 서식</button></p>' +
     (reqMsg ? '<p class="mk-help">' + reqMsg + '</p>' : '');
   if (reqBiz.length){
     var on = reqBiz.filter(function(b){ return b.on; }), n = reqPicked().length;
     edit += '<label class="mk-lab">엑셀 맨 윗줄 제목 (파일 이름에도 쓰여요)<input id="mkReqTitle" value="' + esc(fill("{Y}학년도 본예산 예산요구안")) + '"></label>' +
       '<div class="mk-bizbar"><b>세부사업 ' + on.length + '개 · ' + n + '행</b> <button type="button" class="mk-x" data-biz-all="1">전체 선택</button> <button type="button" class="mk-x" data-biz-all="0">전체 해제</button></div>' +
       '<div class="mk-biz">' + reqBiz.map(function(b, i){ return '<label><input type="checkbox" data-biz="' + i + '"' + (b.on ? " checked" : "") + '> ' + esc(b.name) + ' <small>' + b.count + '</small></label>'; }).join("") + '</div>' +
-      '<p><button type="button" class="mk-b fill" data-req-make>배포용 파일 내려받기</button></p>';
+      '<p><button type="button" class="mk-b fill" data-req-make>⬇ 배포용 서식 받기</button></p>';
   }
   edit += '</div><div class="mk-sec"><h4>2단계 · 회수한 파일 취합하기</h4>' +
-    '<label class="mk-drop"><b>작성된 예산요구안</b> 여러 개를 여기에 끌어 놓거나 눌러서 선택<small>한 번에 여러 개, 나눠 올려도 쌓여요</small><input type="file" id="mkReqUp" accept=".xlsx,.xls" multiple hidden></label>';
+    '<label class="mk-drop"><b>작성된 예산요구안</b> 여러 개를 끌어다 놓거나 눌러서 골라요<small>한 번에 여러 개, 나눠 올려도 쌓여요</small><input type="file" id="mkReqUp" accept=".xlsx,.xls" multiple hidden></label>';
   if (store.length){
     edit += '<table class="mk-files"><tr><th>파일</th><th>부서</th><th>건수</th><th>요구금액</th><th></th></tr>' + store.map(function(s, i){
       return '<tr><td class="fn">' + esc(s.file) + '</td><td>' + (s.error ? '<span class="mk-warn">' + esc(s.error) + '</span>' : esc(s.dept || "") + (s.mgr ? ' <small>' + esc(s.mgr) + '</small>' : '')) + '</td><td>' + s.rows.length + '</td><td class="r">' + won(s.sum) + '</td><td><button type="button" class="mk-x" data-mk-del="' + i + '">빼기</button></td></tr>';
@@ -1517,7 +1599,7 @@ function mkReq(){
     var noDept = store.filter(function(s){ return !s.error && !s.dept; });
     if (noDept.length) w.push("부서를 안 적은 파일 <b>" + noDept.length + "개</b>");
     edit += w.length ? '<ul class="mk-warnlist"><li>' + w.join("</li><li>") + '</li></ul>' : '<p class="mk-help">모든 항목의 산출식과 요구금액이 맞아요.</p>';
-    edit += '<p><button type="button" class="mk-b fill" data-req-export>취합본 내려받기 (엑셀)</button> <button type="button" class="mk-x" data-mk-clear>모두 지우기</button> <button type="button" class="mk-b" data-make="adj">예산조정 결과표 →</button></p>';
+    edit += '<p><button type="button" class="mk-b fill" data-req-export>⬇ 취합본 받기 (엑셀)</button> <button type="button" class="mk-x" data-mk-clear>모두 지우기</button> <button type="button" class="mk-b" data-make="adj">예산조정 결과표 →</button></p>';
   }
   edit += '</div>';
   // 오른쪽: 취합표 (부서별 / 사업별 / 상세)
@@ -1600,7 +1682,7 @@ function exportReq(){
     pivot("부서별소계", "부서", "부서");
     pivot("사업별소계", "사업", "세부사업명");
     var dt = new Date(), tag = dt.getFullYear() + ("0" + (dt.getMonth()+1)).slice(-2) + ("0" + dt.getDate()).slice(-2);
-    return wb.xlsx.writeBuffer().then(function(buf){ saveBuf(buf, "예산요구안_취합본_" + tag + ".xlsx"); toast("취합본을 내려받았어요."); });
+    return wb.xlsx.writeBuffer().then(function(buf){ saveBuf(buf, "예산요구안_취합본_" + tag + ".xlsx"); toast("취합본을 받았어요."); });
   }).catch(function(){ toast("엑셀 만들기 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); });
 }
 document.addEventListener("change", function(e){
@@ -1639,17 +1721,17 @@ document.addEventListener("click", function(e){
   if (t.closest("[data-mk-clear]")){ jset("budget-req2-" + state.ver, []); mkDraw(true); toast("올린 요구안을 모두 지웠어요."); return; }
   if (t.closest("#mkPrint")){ document.body.classList.add("mk-printing"); window.print(); return; }
   if (t.closest("#mkCopy")){
-    mkCopyPaper().then(function(){ toast("복사했어요. 한글에서 Ctrl+V — 창이 뜨면 '원본 형식 유지'를 고르세요."); },
-      function(){ toast("복사가 안 되면 [한글 파일로 받기]를 쓰세요."); });
+    mkCopyPaper().then(function(){ toast("복사했어요. 한글에서 Ctrl+V — 창이 뜨면 '원본 형식 유지'를 골라요."); },
+      function(){ toast("복사가 안 되면 [한글 파일로 받기]를 써요."); });
     return;
   }
   if (t.closest("#mkXl")){
-    needExcelJS().then(mkSaveXlsx).catch(function(){ toast("엑셀을 만들지 못했어요. 인터넷 연결을 확인하세요."); });
+    needExcelJS().then(mkSaveXlsx).catch(function(){ toast("엑셀을 만들지 못했어요. 인터넷 연결을 확인해 주세요."); });
     return;
   }
   if (t.closest("#mkHwp")){
     needJSZip().then(mkSaveHwpx).then(function(){ toast("한글 파일(hwpx)로 받았어요."); })
-      .catch(function(){ toast("한글 파일을 만들지 못했어요. 인터넷 연결을 확인하세요."); });
+      .catch(function(){ toast("한글 파일을 만들지 못했어요. 인터넷 연결을 확인해 주세요."); });
     return;
   }
 });
@@ -2375,10 +2457,15 @@ $("jbClear").addEventListener("click", function(){
   if (!confirm("올린 파일과 계산 결과를 모두 지울까요?")) return;
   files = []; picked = null; lastRes = null; renderFiles(); draw(); say("");
 });
-if (location.hash === "#jb" || location.hash === "#box"){ var go = document.querySelector('[data-go="' + location.hash.slice(1) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
+/* 부서 요구안 취합 틀 높이: 사본(tools/)이 알려 주는 높이에 맞춤 */
+window.addEventListener("message", function(e){
+  var fr = document.getElementById("reqFrame");
+  if (fr && e.source === fr.contentWindow && e.data && typeof e.data.budgetReqH === "number") fr.style.height = Math.max(400, Math.min(e.data.budgetReqH, 30000)) + "px";
+});
+if (/^#(jb|box|bt|req)$/.test(location.hash)){ var go = document.querySelector('[data-go="' + (location.hash === '#bt' ? 'box' : location.hash.slice(1)) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
 })();
 </script>
-<script src="design/dashboard.js?v=20261201-g2027pri2"></script>
+<script src="design/dashboard.js?v=20261202-new1"></script>
 <script>/* 교행e 방문자 집계 — https://visit.lynqook.workers.dev (브라우저당 하루 1번) */(function(s){try{var d=new Date(Date.now()+324e5).toISOString().slice(0,10),k='gv_'+s;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d)}catch(e){}new Image().src='https://visit.lynqook.workers.dev/hit?s='+s+'&t='+Date.now()})('budget');</script>
 </body>
 </html>
