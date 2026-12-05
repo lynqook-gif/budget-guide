@@ -6,7 +6,7 @@
   const basis = document.querySelector('.howto .basis') || document.querySelector('.basis-card');
   const guideline = document.createElement('details'); guideline.className = 'budget-guideline';
   const guidelineSummary = document.createElement('summary');
-  guidelineSummary.innerHTML = '<span class="budget-guideline-label">적용 지침</span><strong>2027학년도 공립·사립 지침 반영</strong><span class="budget-guideline-note">공립은 최종 지침 나오면 추후 수정</span>';
+  guidelineSummary.innerHTML = '<span class="budget-guideline-label">적용 지침</span><strong>2027학년도 공립·사립 최종 지침 반영</strong>';
   guideline.append(guidelineSummary); if (basis) guideline.append(basis); document.querySelector('.pick').after(guideline);
   const workGuideline = guideline.cloneNode(true); workGuideline.classList.add('budget-work-guideline');
   document.querySelector('.vhead').after(workGuideline);
