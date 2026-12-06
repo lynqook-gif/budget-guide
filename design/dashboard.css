@@ -232,3 +232,21 @@
 @media print{.budget-rail,.budget-home-art,.brand img,.budget-task-column>h4,.budget-doc-column>h4,.budget-doc-tabs,.budget-law>summary,.budget-task-note,.budget-schedule-details>summary,.budget-school-details>summary{display:none!important}.budget-schedule-details:not([open])>.sched{display:block!important}.budget-law:not([open])>.law-box{display:block!important}}
 @media print{.budget-work-guideline{display:none}.budget-guideline>summary{display:none}}
 @media print{.budget-welcome-mascot,.budget-work-mascot,.budget-chat,.budget-brand-logo{display:none!important}}
+
+/* 2026-12-06 네 사이트 통일: 문의·건의·메뉴 버튼을 둥근 버튼(전북교행길라잡이와 같은 모양)으로 */
+.budget-chat{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-height:40px;padding:9px 17px!important;border:1px solid #dde5ee!important;border-radius:100px!important;background:#fff!important;color:#13243a!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap;text-decoration:none!important}
+.budget-chat:hover{box-shadow:0 0 0 3px #e9f2fc}
+footer.credit a{font-weight:700;text-decoration:none}
+@media (max-width:760px){
+  .budget-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-height:40px;padding:9px 17px!important;border:1px solid #dde5ee!important;border-radius:100px!important;background:#fff!important;color:#13243a!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;white-space:nowrap;text-decoration:none!important;min-height:40px;padding:8px 12px!important;font-size:13px!important}
+  .budget-chat{min-height:40px;padding:8px 12px!important;font-size:13px!important}
+  .top-in{gap:8px!important}
+}
+
+/* 2026-12-06 첫 화면 업데이트: 맨 위 소식만 자세히, 나머지는 제목만(눌러서 펼치기) */
+.updates li:not(:first-child) .update-detail{display:none}
+.updates li.open .update-detail{display:block}
+.updates li:not(:first-child) .update-title{cursor:pointer}
+.updates li:not(:first-child) .update-title::after{content:" 펼치기 ▾";color:var(--muted);font-size:12.5px;font-weight:400}
+.updates li.open .update-title::after{content:" 접기 ▴"}
+@media print{.updates li .update-detail{display:block!important}}

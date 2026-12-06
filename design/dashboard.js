@@ -119,7 +119,7 @@
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'budget-menu-toggle';
-  toggle.textContent = '☰';
+  toggle.innerHTML = '<span aria-hidden="true">☰</span> 메뉴';
   toggle.setAttribute('aria-label', '메뉴');
   toggle.setAttribute('aria-controls', nav.id);
   toggle.setAttribute('aria-expanded', 'false');
@@ -167,3 +167,6 @@
     element.textContent = element.textContent.replace(prefix, '');
   }
 })();
+
+/* 2026-12-06 첫 화면 업데이트 펼치기 */
+document.querySelectorAll(".updates li").forEach(function(li,i){if(!i)return;var t=li.querySelector(".update-title");if(!t)return;t.setAttribute("role","button");t.tabIndex=0;var go=function(){li.classList.toggle("open")};t.addEventListener("click",go);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
