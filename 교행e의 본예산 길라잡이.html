@@ -655,7 +655,7 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <h1><small>예산 편성 도구</small>부서 요구안 취합</h1>
       <p>1단계에서 선생님께 보낼 서식을 만들고, 2단계에서 회수한 파일을 올려 취합본을 받아요. 파일은 이 브라우저 안에서만 읽어요.<br>공립·사립 단계 화면의 <b>붙임 만들기</b>에서 취합하면 예산조정 결과표까지 이어져요.</p>
     </div>
-    <iframe class="tb-frame" id="reqFrame" title="부서 요구안 취합" data-src="tools/부서요구안_취합.html?v=20261207-2"></iframe>
+    <iframe class="tb-frame" id="reqFrame" title="부서 요구안 취합" data-src="tools/부서요구안_취합.html?v=20261207-3"></iframe>
   </section>
 
   <section id="jbtool" hidden>
@@ -1580,8 +1580,8 @@ function mkReq(){
   var store = reqStore(), rows = reqAll(), tabs = "";
   var edit = '<p class="mk-help">도구함 <b>예산 편성 도구 → 부서 요구안 취합</b>과 같은 방식이에요. 여기서 취합하면 결과가 예산조정 결과표·조정위원회 문안에 바로 이어져요.</p>' +
     '<div class="mk-sec"><h4>1단계 · 선생님께 보낼 서식 만들기</h4>' +
-    '<p class="mk-help">에듀파인 <b>예산편성 → 세출예산관리 → 본예산 업로드서식 다운</b> 파일을 올리면, 선생님은 노란 칸(부서·담당자·산출내역·산출식)만 채우면 되는 서식이 만들어져요. 요구금액·증감은 수식으로 자동 계산되고 매크로가 없어 보안 경고가 뜨지 않아요.</p>' +
-    '<label class="mk-drop"><b>에듀파인 기초자료</b>를 끌어다 놓거나 눌러서 골라요<small>본예산 업로드서식 (.xls, .xlsx)</small><input type="file" id="mkMasterUp" accept=".xlsx,.xls" hidden></label><p><button type="button" class="mk-b" data-req-blank>사업 목록 없이 빈 서식</button></p>' +
+    '<p class="mk-help">에듀파인에서 <b>전년복사 → 예산업로드 서식다운 → 세출예산 불러오기</b>까지 한 파일을 올리면, 선생님은 노란 칸(부서·담당자·산출내역·산출식)만 채우면 되는 서식이 만들어져요. 요구금액·증감은 수식으로 자동 계산되고 매크로가 없어 보안 경고가 뜨지 않아요.</p>' +
+    '<label class="mk-drop"><b>에듀파인 기초자료</b>를 끌어다 놓거나 눌러서 골라요<small>세출예산을 불러온 서식 (.xls, .xlsx)</small><input type="file" id="mkMasterUp" accept=".xlsx,.xls" hidden></label><p><button type="button" class="mk-b" data-req-blank>사업 목록 없이 빈 서식</button></p>' +
     (reqMsg ? '<p class="mk-help">' + reqMsg + '</p>' : '');
   if (reqBiz.length){
     var on = reqBiz.filter(function(b){ return b.on; }), n = reqPicked().length;

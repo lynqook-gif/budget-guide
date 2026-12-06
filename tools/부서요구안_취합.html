@@ -128,13 +128,14 @@
   .field.yr{flex:0 0 160px;min-width:160px}
   .field select{font:inherit;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff}
 
-  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-2);
+  .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);
          border:1px solid var(--rule-2);margin-bottom:18px}
   .howto div{background:#fbfaf7;padding:12px 14px}
   .howto b{display:block;font-family:var(--mono);font-size:10.5px;color:var(--seal);
            letter-spacing:.06em;margin-bottom:4px}
   .howto p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
   .howto code{background:#f0eee7;padding:1px 5px;font-size:11.5px;font-family:var(--mono)}
+  @media (max-width:900px){.howto{grid-template-columns:repeat(2,1fr)}}
 
   .credit{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);
           display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
@@ -404,18 +405,19 @@
     </div>
     <section class="panel on" id="panel-make" role="tabpanel">
     <div class="howto">
-      <div><b>1</b><p>에듀파인에서 기초자료를 받아요.<br><code>예산편성 → 세출예산관리 → 본예산 업로드서식 다운</code></p></div>
-      <div><b>2</b><p>받은 파일에 학교 전년도 예산을 복사해 넣고, 아래에 올려요. 필요하면 세부사업을 골라 범위를 줄일 수 있어요.</p></div>
-      <div><b>3</b><p>만들어진 파일을 받아 부서별로 학교 실정에 맞게 써요.</p></div>
+      <div><b>1</b><p>에듀파인에서 전년 세출예산을 복사해요.<br><code>예산관리 → 예산편성 → 세출예산관리 → 전년복사</code></p></div>
+      <div><b>2</b><p>서식과 예산 내역을 받아요.<br><code>세출예산관리 → 예산업로드 → 서식다운·예산내역다운</code></p></div>
+      <div><b>3</b><p>받은 서식에 세출예산을 불러온 뒤, 그 파일을 아래에 올려요. 필요하면 세부사업을 골라 범위를 줄일 수 있어요.</p></div>
+      <div><b>4</b><p>만들어진 파일을 받아 부서별로 학교 실정에 맞게 써요.</p></div>
     </div>
 
     <div class="card">
       <h2>기초자료 올리기</h2>
-      <p class="hint">전년도 예산 내역이 담긴 파일을 올려 주세요. <code>세출예산서식</code> 시트를 읽어요. (.xls, .xlsx)</p>
+      <p class="hint">세출예산을 불러온 서식 파일을 올려 주세요. <code>세출예산서식</code> 시트를 읽어요. (.xls, .xlsx)</p>
       <label class="drop" id="dropM">
         <input type="file" id="fileM" accept=".xls,.xlsx,.xlsm">
         <div class="big">기초자료 엑셀 파일을 여기에 끌어다 놓거나 눌러서 고르세요</div>
-        <div class="small">에듀파인 · 예산편성 → 세출예산관리 → 본예산 업로드서식 다운</div>
+        <div class="small">서식다운 받은 파일에 세출예산 불러오기까지 한 파일</div>
       </label>
       <div id="msgM"></div>
     </div>
