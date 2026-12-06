@@ -26,6 +26,8 @@
   }
   html[data-in-portal]{--tool-font:PortalPretendard,"Malgun Gothic",sans-serif;--tl-close:0px}
   html[data-in-portal] .brand-tool-strip{display:none!important}
+  /* 2026-12-03: 포털 안에서는 도구 머리글 아래 가로선 없앰(위 바와 선이 겹쳐 보여서) */
+  html[data-in-portal] body :is(body>header,header.site-header,.site-header,body>.header,body>.toolbar,body>.wrap>header,.toolbar){border-bottom:0!important;box-shadow:none!important}
   html body,html :is(button,input,select,textarea) {
     font-family:var(--tool-font)!important;
   }

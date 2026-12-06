@@ -125,6 +125,8 @@
                background:#fff;color:var(--ink);width:100%}
   .field input:focus{border-color:var(--focus)}
   .field .tip{font-size:11.5px;color:var(--ink-3)}
+  .field.yr{flex:0 0 160px;min-width:160px}
+  .field select{font:inherit;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff}
 
   .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-2);
          border:1px solid var(--rule-2);margin-bottom:18px}
@@ -423,9 +425,14 @@
       <p class="hint">전체를 배포하려면 사업을 고르지 않고 바로 받으세요.</p>
 
       <div class="fields">
+        <div class="field yr">
+          <label for="yearM">예산 학년도</label>
+          <select id="yearM"></select>
+          <span class="tip">편성할 다음 학년도예요.</span>
+        </div>
         <div class="field">
           <label for="titleM">엑셀 맨 윗줄에 들어갈 제목</label>
-          <input type="text" id="titleM" placeholder="2026학년도 본예산 예산요구안">
+          <input type="text" id="titleM" placeholder="2027학년도 본예산 예산요구안">
           <span class="tip">파일 이름에도 이 제목이 쓰여요.</span>
         </div>
       </div>
@@ -794,12 +801,35 @@
   /* ══════════ 01 서식 만들기 ══════════ */
   var master = [], bizList = [], year = "";
 
+  /* 예산 학년도: 3월에 시작하는 다음 학년도 (1~2월이면 올해) */
+  function targetYear(){
+    var d = new Date();
+    return d.getMonth() >= 2 ? d.getFullYear() + 1 : d.getFullYear();
+  }
+  function setYearOpts(pick){
+    var sel = $("yearM"), t = targetYear(), list = [t - 1, t, t + 1];
+    if(list.indexOf(pick) < 0) list.push(pick);
+    list.sort();
+    sel.innerHTML = list.map(function(y){
+      return '<option value="' + y + '"' + (y === pick ? " selected" : "") + ">" + y + "학년도</option>";
+    }).join("");
+    applyYear();
+  }
+  function applyYear(){
+    year = $("yearM").value + "학년도";
+    var tm = $("titleM");
+    tm.placeholder = year + " 본예산 예산요구안";
+    if(/^20\d{2}학년도/.test(tm.value)) tm.value = tm.value.replace(/^20\d{2}학년도/, year);
+  }
+  $("yearM").addEventListener("change", applyYear);
+  setYearOpts(targetYear());
+
   hookDrop($("dropM"), $("fileM"), function(files){ loadMaster(files[0]); });
 
   function loadMaster(file){
     say($("msgM"), "", "");
-    var ym = file.name.match(/20\d{2}/);
-    year = (ym ? ym[0] : String(new Date().getFullYear())) + "학년도";
+    var ym = file.name.match(/20\d{2}/), ty = targetYear();
+    setYearOpts(ym && +ym[0] > ty ? +ym[0] : ty);
 
     readFile(file).then(function(wb){
       var s = readSheet(wb);
@@ -2214,7 +2244,7 @@
 }
 </style>
 
-<link id="minimal-tool-theme" rel="stylesheet" href="minimal-tool.css?v=20261125-1" media="screen">
+<link id="minimal-tool-theme" rel="stylesheet" href="minimal-tool.css?v=20261203-1" media="screen">
 
 <!-- 본예산 길라잡이 안에서 쓰는 사본 (만들기/취합도구_복사.js가 붙임) -->
 <style id="budget-embed">
