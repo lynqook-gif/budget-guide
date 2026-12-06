@@ -405,8 +405,8 @@
     <section class="panel on" id="panel-make" role="tabpanel">
     <div class="howto">
       <div><b>1</b><p>에듀파인에서 기초자료를 받아요.<br><code>예산편성 → 세출예산관리 → 본예산 업로드서식 다운</code></p></div>
-      <div><b>2</b><p>받은 파일을 아래에 올려요. 필요하면 세부사업을 골라 범위를 줄일 수 있어요.</p></div>
-      <div><b>3</b><p>파일을 받아 학교 실정에 맞게 써요.</p></div>
+      <div><b>2</b><p>받은 파일에 학교 전년도 예산을 복사해 넣고, 아래에 올려요. 필요하면 세부사업을 골라 범위를 줄일 수 있어요.</p></div>
+      <div><b>3</b><p>만들어진 파일을 받아 부서별로 학교 실정에 맞게 써요.</p></div>
     </div>
 
     <div class="card">
@@ -505,7 +505,7 @@
   <div class="job hidden" id="job-alloc">
     <section class="panel on" id="panel-alloc" role="tabpanel">
     <div class="howto">
-      <div><b>1</b><p>교육청 공문에 붙어 온 현황 파일을 올려요.<br><code>학교기본운영비 현황</code>, <code>총액배분사업비 학교별 현황</code></p></div>
+      <div><b>1</b><p>교육청 공문에 붙어 온 현황 파일을 올려요.<br><code>학교기본운영비 현황</code>, <code>통합교부사업비 학교별 현황</code></p></div>
       <div><b>2</b><p>학교명을 적어요. 일부만 적어도 찾고, 못 찾으면 후보를 눌러 고를 수 있어요.</p></div>
       <div><b>3</b><p>그 학교의 사업과 금액만 세로로 뽑아 엑셀로 받아요.</p></div>
     </div>
@@ -516,7 +516,7 @@
       <label class="drop" id="dropA">
         <input type="file" id="fileA" accept=".xls,.xlsx" multiple>
         <div class="big">현황 엑셀 파일을 여기에 끌어다 놓거나 눌러서 고르세요</div>
-        <div class="small">붙임2 학교기본운영비 현황 · 붙임3 총액배분사업비 학교별 현황</div>
+        <div class="small">붙임2 학교기본운영비 현황 · 붙임3 통합교부사업비 학교별 현황</div>
       </label>
       <div class="files hidden" id="filesA"></div>
 
@@ -529,7 +529,7 @@
     </div>
 
     <div class="card hidden" id="resA">
-      <h2>배분액 내역</h2>
+      <h2 id="titleA">배분액 내역</h2>
       <p class="hint">학교명을 바꾸면 바로 다시 찾아요.</p>
       <div class="stats" id="statsA"></div>
       <div class="tblwrap"><table id="tblA"></table></div>
@@ -602,7 +602,7 @@
         <input type="text" id="aud_corp" placeholder="예: 0000학원 (‘학교법인’은 빼고 이름만)">
       </div>
       <div class="fld row3">
-        <div><label>작성일 — 년</label><input type="text" id="aud_wy" inputmode="numeric" placeholder="예: 2026" maxlength="4"></div>
+        <div><label>작성일 — 년</label><input type="text" id="aud_wy" inputmode="numeric" placeholder="예: 2027" maxlength="4"></div>
         <div><label>월</label><input type="text" id="aud_wm" inputmode="numeric" placeholder="예: 4" maxlength="2"></div>
         <div><label>일 (비우면 빈칸)</label><input type="text" id="aud_wd" inputmode="numeric" placeholder="예: 15" maxlength="2"></div>
       </div>
@@ -1170,6 +1170,23 @@
     return {blocks:blocks, names:Object.keys(names)};
   }
 
+  /* 올린 파일 이름·제목 줄에서 학년도를 읽는다 (예: 2027학년도, 2027. 본예산안) */
+  function allocYear(){
+    var ys = {};
+    allocFiles.forEach(function(f){
+      if(!f.wb) return;
+      var txt = f.name;
+      f.wb.SheetNames.forEach(function(sn){
+        var rows = XLSX.utils.sheet_to_json(f.wb.Sheets[sn], {header:1, raw:false, defval:""});
+        for(var r=0; r<Math.min(rows.length,3); r++) txt += " " + (rows[r]||[]).join(" ");
+      });
+      var m = txt.match(/(20\d\d)\s*(?:학년도|년도|\.\s*본예산)/);
+      if(m) ys[m[1]] = 1;
+    });
+    var k = Object.keys(ys).sort();
+    return k.length ? k[k.length-1] + "학년도" : "";
+  }
+
   function guessSchool(filename){
     var m = String(filename).match(/[가-힣]{2,}(?:고등학교|중학교|초등학교|여고|여중)/);
     return m ? m[0] : "";
@@ -1256,6 +1273,8 @@
     }
 
     say($("msgA"), "", "");
+    var yrA = allocYear();
+    $("titleA").textContent = (yrA ? yrA + " " : "") + "배분액 내역";
 
     var cnt = 0, sumOfTotals = 0, hasTotal = false;
     blocks.forEach(function(b){
@@ -1318,7 +1337,8 @@
 
     ws.mergeCells("A1:D1");
     var t = ws.getCell("A1");
-    t.value = school + " 2026학년도 배분액 조회";
+    var yr = allocYear();
+    t.value = school + (yr ? " " + yr : "") + " 배분액 조회";
     t.font = F(15, true);
     t.alignment = {horizontal:"center", vertical:"middle"};
     ws.getRow(1).height = 30;
@@ -1380,7 +1400,7 @@
     ws.getRow(rn).height = 20;
 
     wb.xlsx.writeBuffer().then(function(buf){
-      saveBuf(buf, school + "_2026학년도_배분액.xlsx");
+      saveBuf(buf, school + (yr ? "_" + yr : "") + "_배분액.xlsx");
       stamp($("sealA"));
     }).catch(function(err){
       say($("msgA"), "err", "파일을 만들지 못했어요. " + esc(err.message || ""));
