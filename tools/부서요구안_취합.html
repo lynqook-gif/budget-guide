@@ -128,14 +128,15 @@
   .field.yr{flex:0 0 160px;min-width:160px}
   .field select{font:inherit;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:#fff}
 
-  .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);
+  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-2);
          border:1px solid var(--rule-2);margin-bottom:18px}
   .howto div{background:#fbfaf7;padding:12px 14px}
   .howto b{display:block;font-family:var(--mono);font-size:10.5px;color:var(--seal);
            letter-spacing:.06em;margin-bottom:4px}
   .howto p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
   .howto code{background:#f0eee7;padding:1px 5px;font-size:11.5px;font-family:var(--mono)}
-  @media (max-width:900px){.howto{grid-template-columns:repeat(2,1fr)}}
+  .howto.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.howto.four{grid-template-columns:repeat(2,1fr)}}
 
   .credit{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);
           display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
@@ -253,7 +254,7 @@
     .drop{padding:22px 14px}
     .drop .big{font-size:14px}
     .biz{grid-template-columns:1fr;max-height:280px}
-    .howto{grid-template-columns:1fr}
+    .howto,.howto.four{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
     .actionbar .btn{flex:1 1 100%}
     .actionbar .note{flex:1 1 100%}
@@ -404,7 +405,7 @@
       <button class="sub" data-sub="merge" aria-selected="false">2단계 · 취합하기</button>
     </div>
     <section class="panel on" id="panel-make" role="tabpanel">
-    <div class="howto">
+    <div class="howto four">
       <div><b>1</b><p>에듀파인에서 전년 세출예산을 복사해요.<br><code>예산관리 → 예산편성 → 세출예산관리 → 전년복사</code></p></div>
       <div><b>2</b><p>서식과 예산 내역을 받아요.<br><code>세출예산관리 → 예산업로드 → 서식다운·예산내역다운</code></p></div>
       <div><b>3</b><p>받은 서식에 세출예산을 불러온 뒤, 그 파일을 아래에 올려요. 필요하면 세부사업을 골라 범위를 줄일 수 있어요.</p></div>
