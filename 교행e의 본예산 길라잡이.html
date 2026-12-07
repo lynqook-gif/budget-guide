@@ -305,7 +305,14 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
 .tb-card:hover{border-color:var(--green);transform:translateY(-2px)}
 .tb-card b{font-size:19px;color:var(--navy)}
 .tb-go{margin-top:4px;font-weight:700;color:var(--green)}
+.tb-card.tb-pending{position:relative;overflow:hidden;border-color:#dbe3ed;color:#52647b}
+.tb-card.tb-pending::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:repeating-linear-gradient(135deg,#e8ddc5 0 5px,#f9f7f2 5px 10px);pointer-events:none}
+.tb-card.tb-pending b,.tb-card.tb-pending .tb-go{color:#354c69}
+.tb-card-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.tb-status{font-size:12px;font-weight:600;line-height:1.45;white-space:nowrap;color:#52647b;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px}
 .tb-wrap{max-width:1130px;margin:0 auto}
+.tb-notice{margin:0 0 12px;color:var(--ink-2);line-height:1.7}
+.tb-notice-link{color:var(--navy);font-weight:700;text-underline-offset:.2em}
 .tb-frame{display:block;width:100%;height:900px;border:0;background:transparent}
 @media print{.tb-wrap .jb-back,.tb-wrap .jb-head{display:none!important}}
 .jb-back{margin:0 0 10px}
@@ -656,6 +663,11 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
           <span>학교명을 검색하면 우리 학교 금액이 들어간 교육자료(hwpx)를 받아요.</span>
           <span class="tb-go" aria-hidden="true">열기 →</span>
         </button>
+        <button class="tb-card tb-pending" type="button" data-go="edupub">
+          <span class="tb-card-title"><b>교육자료 만들기(공립)</b><span class="tb-status">준비 중</span></span>
+          <span>공립 학교 자료가 아직 없어 준비 중이에요.</span>
+          <span class="tb-go" aria-hidden="true">안내 보기 →</span>
+        </button>
       </div>
     </section>
   </section>
@@ -678,6 +690,15 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <p>교직원·학교운영위원 예산편성 교육자료를 우리 학교 금액으로 바로 받아요. 사립 중·고·특수학교만 돼요.</p>
     </div>
     <iframe class="tb-frame" id="eduFrame" title="교육자료 만들기(사립)" style="height:520px" data-src="tools/교육자료_만들기.html?v=20261207b-1"></iframe>
+  </section>
+
+  <section id="edupubtool" class="tb-wrap" hidden>
+    <p class="jb-back"><button type="button" data-go="box">← 도구함</button></p>
+    <div class="jb-head">
+      <h1><small>예산 편성 도구</small>교육자료 만들기(공립)</h1>
+    </div>
+    <p class="tb-notice">공립 학교 교육자료는 준비 중이에요. 자료가 준비되면 열어 둘게요.<br>사립 학교는 ‘교육자료 만들기(사립)’를 써 주세요.</p>
+    <a class="tb-notice-link" href="#edu" data-go="edu">교육자료 만들기(사립)로 가기 →</a>
   </section>
 
   <section id="jbtool" hidden>
@@ -1023,7 +1044,7 @@ function render(){
 function show(ver){
   /* 전북 예산도구(세 번째 카드)는 별도 화면 — 2026-12-01 */
   var jb = ver === "jb", box = ver === "box", jbBox = document.getElementById("jbtool"), tbBox = document.getElementById("toolbox");
-  var SUB = { req: ["reqtool", "부서 요구안 취합"], edu: ["edutool", "교육자료 만들기(사립)"] };
+  var SUB = { req: ["reqtool", "부서 요구안 취합"], edu: ["edutool", "교육자료 만들기(사립)"], edupub: ["edupubtool", "교육자료 만들기(공립)"] };
   Object.keys(SUB).forEach(function(k){ var el = document.getElementById(SUB[k][0]); if (el) el.hidden = ver !== k; });
   if (jbBox) jbBox.hidden = !jb;
   if (tbBox) tbBox.hidden = !box;
@@ -1103,7 +1124,15 @@ function copyText(text){
 }
 
 document.addEventListener("click", function(e){
-  var go = e.target.closest("[data-go]"); if (go){ show(go.dataset.go); return; }
+  var go = e.target.closest("[data-go]");
+  if (go){
+    if (go.tagName === "A"){
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+    }
+    show(go.dataset.go);
+    return;
+  }
   if (e.target.closest("[data-home]")){ show(null); return; }
   var j = e.target.closest("[data-jump]");
   if (j){ document.getElementById("step-" + j.dataset.jump).scrollIntoView({behavior:"smooth", block:"start"}); return; }
@@ -2492,7 +2521,7 @@ window.addEventListener("message", function(e){
   var ef = document.getElementById("eduFrame");
   if (ef && e.source === ef.contentWindow && e.data && typeof e.data.budgetEduH === "number") ef.style.height = Math.max(300, Math.min(e.data.budgetEduH, 5000)) + "px";
 });
-if (/^#(jb|box|bt|req|edu)$/.test(location.hash)){ var go = document.querySelector('[data-go="' + (location.hash === '#bt' ? 'box' : location.hash.slice(1)) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
+if (/^#(jb|box|bt|req|edu|edupub)$/.test(location.hash)){ var go = document.querySelector('[data-go="' + (location.hash === '#bt' ? 'box' : location.hash.slice(1)) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
 })();
 </script>
 <script src="design/dashboard.js?v=20261207-1"></script>
