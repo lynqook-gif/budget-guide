@@ -490,6 +490,13 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
         <h3>업데이트</h3>
         <ul>
           <li>
+            <time datetime="2026-12-07">2026. 12. 7.</time>
+            <div class="update-copy">
+              <p class="update-title">도구함에 <b>사립 교육자료 만들기</b>를 넣었어요.</p>
+              <span class="update-detail">학교명을 검색하면 우리 학교 금액이 들어간 교육자료를 받아요.</span>
+            </div>
+          </li>
+          <li>
             <time datetime="2026-12-05">2026. 12. 5.</time>
             <div class="update-copy">
               <p class="update-title"><b>공립 최종 지침</b>을 반영했어요.</p>
@@ -644,6 +651,11 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
           <span>에듀파인 업로드서식으로 부서 요구안 서식을 만들고, 회수한 파일을 하나로 모아요.</span>
           <span class="tb-go" aria-hidden="true">열기 →</span>
         </button>
+        <button class="tb-card" type="button" data-go="edu">
+          <b>교육자료 만들기(사립)</b>
+          <span>학교명을 검색하면 우리 학교 금액이 들어간 교육자료(hwpx)를 받아요.</span>
+          <span class="tb-go" aria-hidden="true">열기 →</span>
+        </button>
       </div>
     </section>
   </section>
@@ -656,6 +668,16 @@ label.hot,.mk-drop.hot{background:#dff2e6!important;border-color:#1d6f42!importa
       <p>1단계에서 선생님께 보낼 서식을 만들고, 2단계에서 회수한 파일을 올려 취합본을 받아요. 파일은 이 브라우저 안에서만 읽어요.<br>공립·사립 단계 화면의 <b>붙임 만들기</b>에서 취합하면 예산조정 결과표까지 이어져요.</p>
     </div>
     <iframe class="tb-frame" id="reqFrame" title="부서 요구안 취합" data-src="tools/부서요구안_취합.html?v=20261207-5"></iframe>
+  </section>
+
+  <!-- 교육자료 만들기(사립): 2027 사학기관 지침 + 학교별 금액 → hwpx (tools/, 만들기/교육자료_만들기.js) -->
+  <section id="edutool" class="tb-wrap" hidden>
+    <p class="jb-back"><button type="button" data-go="box">← 도구함</button></p>
+    <div class="jb-head">
+      <h1><small>예산 편성 도구</small>교육자료 만들기(사립)</h1>
+      <p>교직원·학교운영위원 예산편성 교육자료를 우리 학교 금액으로 바로 받아요. 사립 중·고·특수학교만 돼요.</p>
+    </div>
+    <iframe class="tb-frame" id="eduFrame" title="교육자료 만들기(사립)" style="height:520px" data-src="tools/교육자료_만들기.html?v=20261207b-1"></iframe>
   </section>
 
   <section id="jbtool" hidden>
@@ -1001,13 +1023,13 @@ function render(){
 function show(ver){
   /* 전북 예산도구(세 번째 카드)는 별도 화면 — 2026-12-01 */
   var jb = ver === "jb", box = ver === "box", jbBox = document.getElementById("jbtool"), tbBox = document.getElementById("toolbox");
-  var SUB = { req: ["reqtool", "부서 요구안 취합"] };
+  var SUB = { req: ["reqtool", "부서 요구안 취합"], edu: ["edutool", "교육자료 만들기(사립)"] };
   Object.keys(SUB).forEach(function(k){ var el = document.getElementById(SUB[k][0]); if (el) el.hidden = ver !== k; });
   if (jbBox) jbBox.hidden = !jb;
   if (tbBox) tbBox.hidden = !box;
   document.body.classList.toggle("jb-on", jb);
   if (SUB[ver]){
-    if (ver === "req"){ var fr = document.getElementById("reqFrame"); if (fr && !fr.getAttribute("src")) fr.setAttribute("src", fr.dataset.src); }
+    var fr = document.getElementById(ver + "Frame"); if (fr && !fr.getAttribute("src")) fr.setAttribute("src", fr.dataset.src);
     state.ver = null;
     document.getElementById("home").hidden = true;
     document.getElementById("view").hidden = true;
@@ -2467,8 +2489,10 @@ $("jbClear").addEventListener("click", function(){
 window.addEventListener("message", function(e){
   var fr = document.getElementById("reqFrame");
   if (fr && e.source === fr.contentWindow && e.data && typeof e.data.budgetReqH === "number") fr.style.height = Math.max(400, Math.min(e.data.budgetReqH, 30000)) + "px";
+  var ef = document.getElementById("eduFrame");
+  if (ef && e.source === ef.contentWindow && e.data && typeof e.data.budgetEduH === "number") ef.style.height = Math.max(300, Math.min(e.data.budgetEduH, 5000)) + "px";
 });
-if (/^#(jb|box|bt|req)$/.test(location.hash)){ var go = document.querySelector('[data-go="' + (location.hash === '#bt' ? 'box' : location.hash.slice(1)) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
+if (/^#(jb|box|bt|req|edu)$/.test(location.hash)){ var go = document.querySelector('[data-go="' + (location.hash === '#bt' ? 'box' : location.hash.slice(1)) + '"]'); if (go) setTimeout(function(){ go.click(); }, 0); }
 })();
 </script>
 <script src="design/dashboard.js?v=20261207-1"></script>
