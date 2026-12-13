@@ -160,7 +160,7 @@
   dates.before(dateDetails);
   dateDetails.append(dateSummary, dates);
 
-  document.querySelector('.howto-video').textContent = '사용법 영상 보기 (유튜브) ↗';
+  document.querySelectorAll('.howto-video').forEach(a => { a.textContent = a.textContent.replace('▶ ', '') + ' ↗'; });
   const tools = document.getElementById('jbtool');
   for (const [selector, prefix] of [['.jb-safe', '🔒 '], ['#jbXl', '⬇ '], ['#jbClear', '🗑 '], ['.jb-howto > div:last-child p b', '⬇ ']]) {
     const element = tools.querySelector(selector);
