@@ -205,6 +205,7 @@ document.querySelectorAll(".updates li").forEach(function(li,i){if(!i)return;var
     var cands = document.querySelectorAll('footer, .credit, .cr, .design-author-credit, [class*="credit"], div, span');
     for (var i = cands.length - 1; i >= 0; i--) {
       var el = cands[i];
+      if (el.closest('dialog,[hidden],template')) continue;
       if (/^\s*제작자\s*:/.test(el.textContent || '') && el.children.length < 6) { anchor = el.closest('footer') || el; break; }
     }
   }
