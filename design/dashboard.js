@@ -170,3 +170,44 @@
 
 /* 2026-12-06 첫 화면 업데이트 펼치기 */
 document.querySelectorAll(".updates li").forEach(function(li,i){if(!i)return;var t=li.querySelector(".update-title");if(!t)return;t.setAttribute("role","button");t.tabIndex=0;var go=function(){li.classList.toggle("open")};t.addEventListener("click",go);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+
+/* 2026-12-18 교행e캘박 다운로드 안내 (작은 안내 칸, 크레딧 줄 바로 위 · 인쇄 때 숨김) */
+(function () {
+  if (document.getElementById('calbak-dl')) return;
+  var URL = 'https://github.com/lynqook-gif/gyohaenge-calbak/releases/latest/download/Gyohaenge-Calbak-Setup.exe';
+  var css = '' +
+    '.calbak-dl{box-sizing:border-box;display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:min(100% - 32px,1110px);margin:20px auto 12px;padding:12px 16px;' +
+    'border:1px solid #d3dfea;border-left:4px solid #85CED1;border-radius:10px;background:#f5f9fc;color:#1e3a5f;font-size:14px;line-height:1.5;text-align:left}' +
+    '.calbak-dl *{box-sizing:border-box}' +
+    '.calbak-dl-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#1e3a5f;color:#85CED1}' +
+    '.calbak-dl-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.calbak-dl-tx{flex:1 1 260px;min-width:0}' +
+    '.calbak-dl-tx b{font-weight:800;color:#1e3a5f}' +
+    '.calbak-dl-tx .calbak-dl-sub{color:#4a5d73}' +
+    '.calbak-dl-tx small{display:block;margin-top:2px;font-size:12.5px;color:#5b6b7d}' +
+    '.calbak-dl-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:#1e3a5f;color:#fff !important;font-weight:700;font-size:13.5px;text-decoration:none !important;white-space:nowrap}' +
+    '.calbak-dl-btn:hover,.calbak-dl-btn:focus-visible{background:#2a6c98}' +
+    '.calbak-dl-btn:focus-visible{outline:2px solid #85CED1;outline-offset:2px}' +
+    '@media (max-width:560px){.calbak-dl{gap:10px;padding:12px}.calbak-dl-btn{width:100%;justify-content:center}}' +
+    '@media print{.calbak-dl{display:none !important}}';
+  var st = document.createElement('style'); st.id = 'calbak-dl-style'; st.textContent = css;
+  document.head.appendChild(st);
+  var box = document.createElement('aside');
+  box.id = 'calbak-dl'; box.className = 'calbak-dl no-print'; box.setAttribute('aria-label', '교행e캘박 다운로드');
+  box.innerHTML =
+    '<span class="calbak-dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>' +
+    '<span class="calbak-dl-tx"><b>교행e캘박 받기</b> <span class="calbak-dl-sub">— 학교 일정을 바탕화면 달력으로 (Windows 10·11, 무료)</span>' +
+    '<small>처음 설치 때 \'Windows의 PC 보호\' 창이 뜨면 \'추가 정보 → 실행\'을 누르세요. 이후 업데이트는 자동입니다.</small></span>' +
+    '<a class="calbak-dl-btn" href="' + URL + '" rel="noopener">⬇ 교행e캘박 다운로드</a>';
+  // 놓을 자리: data-calbak-anchor가 있으면 그 앞, 없으면 '제작자:' 크레딧 줄을 감싼 바닥글 앞, 그것도 없으면 맨 아래
+  var anchor = document.querySelector('[data-calbak-anchor]');
+  if (!anchor) {
+    var cands = document.querySelectorAll('footer, .credit, .cr, .design-author-credit, [class*="credit"], div, span');
+    for (var i = cands.length - 1; i >= 0; i--) {
+      var el = cands[i];
+      if (/^\s*제작자\s*:/.test(el.textContent || '') && el.children.length < 6) { anchor = el.closest('footer') || el; break; }
+    }
+  }
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+  else document.body.appendChild(box);
+})();
